@@ -27,32 +27,45 @@ const myFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Sravan Surya",
-  description:
-    "Design. Develop. Deploy. A showcase of my work, skills, and passion for technology.",
-
   metadataBase: new URL("https://sravansurya.in"),
+  title: {
+    default: "Sravan Surya (SravanSurya) | Portfolio",
+    template: "%s | Sravan Surya",
+  },
+  description:
+    "Sravan Surya's portfolio. Design. Develop. Deploy. A showcase of my work, skills, and passion for technology.",
+  applicationName: "Sravan Surya",
+  authors: [{ name: "Sravan Surya", url: "https://sravansurya.in" }],
+  creator: "Sravan Surya",
+  keywords: ["Sravan Surya", "SravanSurya", "sravansurya", "Sravan Surya portfolio"],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+  verification: {
+    google: "google91b5da405e92df6e.html",
+  },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Sravan Surya",
+    type: "website",
+    siteName: "Sravan Surya",
+    title: "Sravan Surya | Portfolio",
     description:
       "Design. Develop. Deploy. A showcase of my work, skills, and passion for technology.",
     url: "/",
-    images: [
-      {
-        url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
+    images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
   },
-
   twitter: {
     card: "summary_large_image",
+    title: "Sravan Surya | Portfolio",
+    description:
+      "Design. Develop. Deploy. A showcase of my work, skills, and passion for technology.",
     images: ["/images/og-image.png"],
   },
 };
