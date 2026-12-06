@@ -1,16 +1,23 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://yourportfolio.com"; // Update this to your actual domain
+  const baseUrl = "https://sravansurya.in";
 
-  const pages: MetadataRoute.Sitemap = ["/", "/AboutMe", "/Blogs", "/Projects", "/Skills", "/SocailMedia", "/view-blogs", "/ViewProject"].map((path) => ({
+  const paths = [
+    "/",
+    "/AboutMe",
+    "/Blogs",
+    "/Projects",
+    "/Skills",
+    "/SocailMedia",
+    "/view-blogs",
+    "/ViewProject",
+  ];
+
+  return paths.map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
-    priority: 0.8,
+    priority: path === "/" ? 1 : 0.8,
   }));
-
-  return [
-   ...pages,
-  ];
 }
