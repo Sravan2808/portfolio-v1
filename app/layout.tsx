@@ -1,3 +1,4 @@
+import { imageUrl } from "@/lib/media";
 import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -59,13 +60,13 @@ export const metadata: Metadata = {
     title: portfolioTitle,
     description: portfolioDescription,
     url: "/",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: imageUrl("/images/og-image.png"), width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: portfolioTitle,
     description: portfolioDescription,
-    images: ["/images/og-image.png"],
+    images: [imageUrl("/images/og-image.png")],
   },
 };
 

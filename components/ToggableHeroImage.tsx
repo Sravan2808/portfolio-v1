@@ -1,5 +1,6 @@
 "use client";
 
+import { imageUrl } from "@/lib/media";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -22,11 +23,11 @@ const ToggableHeroImage = () => {
   const [isFirst, setIsFirst] = useState<boolean>(true);
 
   const currentImage = isFirst
-    ? "/images/hero2-base.jpg"
-    : "/images/hero1-base.jpg";
+    ? imageUrl("/images/hero2-base.jpg")
+    : imageUrl("/images/hero1-base.jpg");
   const currentOverlay = isFirst
-    ? "/images/hero2-shine.png"
-    : "/images/hero1-lighter.png";
+    ? imageUrl("/images/hero2-shine.png")
+    : imageUrl("/images/hero1-lighter.png");
 
   return (
     <>

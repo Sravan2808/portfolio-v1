@@ -1,4 +1,5 @@
 import { siteUrl } from "@/lib/site";
+import { blogImage } from "@/lib/media";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +34,7 @@ function articleDetails({ slug, publishedDate }: (typeof articles)[number]) {
   const url = `${author.url}/blog/${slug}`;
   return {
     url,
-    images: [`${url}/0.png`],
+    images: [new URL(blogImage(slug), siteUrl).href],
     datePublished: new Date(`${publishedDate} UTC`).toISOString().slice(0, 10),
   };
 }
@@ -105,10 +106,10 @@ export default async function Article({ params }: Props) {
           <picture>
             <source
               media="(max-width: 540px)"
-              srcSet={`/blog/${slug}/mobile.png`}
+              srcSet={blogImage(slug, "mobile.png")}
             />
             <Image
-              src={`/blog/${slug}/0.png`}
+              src={blogImage(slug)}
               alt=""
               width={1600}
               height={900}
@@ -120,7 +121,7 @@ export default async function Article({ params }: Props) {
         ) : (
           <div className="relative rounded-xl border border-gray-600 p-1">
             <Image
-              src={`/blog/${slug}/0.png`}
+              src={blogImage(slug)}
               alt=""
               width={1024}
               height={683}

@@ -1,4 +1,5 @@
 import { siteUrl } from "@/lib/site";
+import { blogImage } from "@/lib/media";
 import type { MetadataRoute } from "next";
 import { articles } from "@/lib/articles";
 
@@ -14,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages,
     ...articles.map(({ slug }) => ({
       url: `${siteUrl}/blog/${slug}`,
-      images: [`${siteUrl}/blog/${slug}/0.png`],
+      images: [new URL(blogImage(slug), siteUrl).href],
     })),
   ];
 }

@@ -88,7 +88,7 @@ const Project = ({
         <h2 className="font-bold">{Title}</h2>
 
         <div className="flex items-center gap-2">
-          {PreviewImage.includes("Coming Soon") ||
+          {/Coming[ _]Soon/.test(PreviewImage) ||
           Title === "Battle AI Arena" ? (
             <>
               <PulseDot className="text-red-500" />
