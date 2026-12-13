@@ -1,0 +1,38 @@
+.preview {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  transform: translateY(-50%);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 12px 40px #0008,
+    0 0 0 1px #ffffff26;
+  animation: reveal 180ms ease-out both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-47%) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview {
+    animation: none;
+  }
+}
+
+.active:has(> [data-type]:hover) > :not(:hover) {
+  filter: blur(3px);
+  opacity: 0.65;
+  transition:
+    filter 180ms ease,
+    opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active:has(> [data-type]:hover) > :not(:hover) {
+    transition: none;
+  }
+}
