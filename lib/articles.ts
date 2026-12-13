@@ -36,3 +36,7 @@ export const articles = [
       "How context changes a token’s meaning and how embeddings power semantic search and recommendations.",
   },
 ] as const;
+
+export const newestArticles = [...articles]
+  .reverse() // Show the latest addition first when publication dates match.
+  .sort((a, b) => Date.parse(b.publishedDate) - Date.parse(a.publishedDate));

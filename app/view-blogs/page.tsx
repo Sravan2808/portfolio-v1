@@ -1,53 +1,34 @@
 "use client";
-
-import React from "react";
-import Image from "next/image";
-import { FaChevronLeft } from "react-icons/fa6";
-import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
-import { articles } from "@/lib/articles";
+import FilteredListing from "@/components/FilteredListing";
+import { newestArticles } from "@/lib/articles";
 import Blog from "@/components/Blog";
-import BlurFadeIn from "@/components/BlurFadeIn";
 
-const ViewBlogs = () => {
-  const router = useRouter();
+const backendTags = new Set(["Node.js", "Redis", "Jwt", "Backend Development"]);
+const taggedArticles = newestArticles.map((article) => {
+  const tags = new Set<string>();
+  if (article.arr.some((tag) => backendTags.has(tag))) tags.add("Backend");
+  for (const tag of article.arr) {
+    if (tag !== "Backend Development") tags.add(tag);
+  }
+  return { item: article, tags };
+});
+export default function ViewBlogs() {
   return (
-    <BlurFadeIn
-      className="px-4 sm:px-6 md:px-8 w-full max-w-5xl mx-auto pb-5"
-      inView={false}
+    <FilteredListing
+      title="Blog"
+      description="I write about what I’m building, what I’m curious about, and life beyond the screen."
+      items={taggedArticles}
     >
-      <div className="mt-8 md:mt-14 flex flex-row items-center justify-start gap-3 md:gap-5 font-bold text-lg sm:text-xl md:text-2xl">
-        <Button
-          aria-label="Back to home"
-          onClick={() => router.push("/")}
-          variant={"ghost"}
-          className={"cursor-pointer"}
+      {(results) => (
+        <div
+          aria-live="polite"
+          className="mt-8 flex flex-col gap-4 md:gap-6 w-full max-w-4xl mx-auto"
         >
-          <FaChevronLeft />
-        </Button>
-        <h1>Blogs</h1>
-      </div>
-
-      <div className="mx-auto mt-6 md:mt-8 border border-gray-600 rounded-xl p-1 w-full max-w-4xl">
-        <div className="w-full h-full overflow-hidden rounded-lg border border-stone-700 bg-stone-900 shadow-xl">
-          <Image
-            className="w-full h-auto object-cover"
-            src="/images/Blogs.gif"
-            alt="Blog Preview"
-            width={1920}
-            height={1080}
-            unoptimized
-          />
+          {results.map((article) => (
+            <Blog key={article.slug} {...article} />
+          ))}
         </div>
-      </div>
-
-      <div className="mt-8 flex flex-col gap-4 md:gap-6 w-full max-w-4xl mx-auto">
-        {articles.map((article) => (
-          <Blog key={article.slug} {...article} />
-        ))}
-      </div>
-    </BlurFadeIn>
+      )}
+    </FilteredListing>
   );
-};
-
-export default ViewBlogs;
+}

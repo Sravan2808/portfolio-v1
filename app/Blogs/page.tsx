@@ -1,14 +1,11 @@
 "use client";
 import ArrowIcon from "@/components/ArrowIcon";
-import { articles } from "@/lib/articles";
+import { newestArticles } from "@/lib/articles";
 import Blog from "@/components/Blog";
 import { useRouter } from "next/navigation";
 import BlurFadeIn from "@/components/BlurFadeIn";
 
-const latestArticles = [...articles]
-  .reverse() // Show the latest addition first when publication dates match.
-  .sort((a, b) => Date.parse(b.publishedDate) - Date.parse(a.publishedDate))
-  .slice(0, 2);
+const latestArticles = newestArticles.slice(0, 2);
 
 const Blogs = () => {
   const router = useRouter();
