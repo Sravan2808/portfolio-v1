@@ -1,23 +1,19 @@
 import { Calendar } from "lucide-react";
-import React from "react";
+import Link from "next/link";
 import ArrowIcon from "./ArrowIcon";
 
 interface BlogProps {
-  arr: string[];
+  arr: readonly string[];
   title: string;
   publishedDate: string;
-  url: string;
+  slug: string;
 }
 
-const sendTo = (url: string) => {
-  window.open(url, "_blank");
-};
-
-const Blog = ({ arr, title, publishedDate, url }: BlogProps) => {
+const Blog = ({ arr, title, publishedDate, slug }: BlogProps) => {
   return (
-    <div
+    <Link
       data-type="blog"
-      onClick={() => sendTo(url)}
+      href={`/blog/${slug}`}
       className="group w-full flex flex-col cursor-pointer h-fit relative items-start justify-between rounded-xl sm:rounded-lg p-4 sm:p-5 border border-gray-800 md:border-2 md:border-gray-500 md:hover:border-gray-100/70 md:border-dashed hover:bg-stone-900 md:hover:bg-transparent transition-all"
     >
       <div className="flex justify-between w-full items-start gap-4">
@@ -39,15 +35,15 @@ const Blog = ({ arr, title, publishedDate, url }: BlogProps) => {
 
       <div className="flex items-start justify-start flex-wrap gap-2 mt-3 sm:mt-4 w-full">
         {arr.map((item, index) => (
-          <button
+          <span
             key={index}
             className="text-(--light-gray) px-2.5 py-1 border text-xs sm:text-sm rounded-md border-gray-300/20 whitespace-nowrap hover:bg-gray-800 transition-colors"
           >
             {item}
-          </button>
+          </span>
         ))}
       </div>
-    </div>
+    </Link>
   );
 };
 

@@ -1,0 +1,38 @@
+export const articles = [
+  {
+    slug: "nodemailer",
+    title: "How to Send Emails in Node.js Using Nodemailer",
+    publishedDate: "March 15, 2026",
+    arr: ["Node.js", "React", "JavaScript"],
+    minutes: 4,
+    description:
+      "Set up Gmail OAuth2, generate a refresh token and send a test email from Node.js with Nodemailer.",
+  },
+  {
+    slug: "jwt-logout-redis",
+    title: "How I Solved JWT Logout Security Using Redis Token Blacklisting",
+    publishedDate: "March 25, 2026",
+    arr: ["Node.js", "Redis", "Jwt", "Backend Development"],
+    minutes: 3,
+    description:
+      "How a Redis blacklist lets an application reject a JWT after logout, even before the token expires.",
+  },
+  {
+    slug: "embeddings-part-1",
+    title: "Embeddings Part 1 – From Token IDs to Cosine Similarity",
+    publishedDate: "December 13, 2026",
+    arr: ["AI", "Machine Learning", "Embeddings", "NLP"],
+    minutes: 7,
+    description:
+      "How machines represent meaning, from assigning tokens a number to comparing the directions of learned vectors.",
+  },
+  {
+    slug: "embeddings-part-2",
+    title: "Embeddings Part 2 – Token Embeddings, Context and Applications",
+    publishedDate: "December 13, 2026",
+    arr: ["AI", "Machine Learning", "Embeddings", "NLP"],
+    minutes: 6,
+    description:
+      "How context changes a token’s meaning and how embeddings power semantic search and recommendations.",
+  },
+] as const;

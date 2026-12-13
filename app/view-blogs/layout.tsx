@@ -1,7 +1,15 @@
+const title = "Blog | Sravan Surya";
+const description =
+  "Explore Sravan Surya’s articles on AI, embeddings, semantic search, Node.js, Redis and backend development.";
+const url = "/view-blogs";
+const images = ["/images/og-image.png"];
+
 export const metadata = {
-  title: "Blogs - Sravansurya",
-  description:
-    "Read my latest blogs on web development, programming, and technology. Stay updated with insights and tutorials on Node.js, React, JavaScript, and more.",
+  title: "Blog",
+  description,
+  alternates: { canonical: url },
+  openGraph: { type: "website", title, description, url, images },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

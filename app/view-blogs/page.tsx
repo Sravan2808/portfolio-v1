@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FaChevronLeft } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { articles } from "@/lib/articles";
 import Blog from "@/components/Blog";
 import BlurFadeIn from "@/components/BlurFadeIn";
 
@@ -17,7 +18,8 @@ const ViewBlogs = () => {
     >
       <div className="mt-8 md:mt-14 flex flex-row items-center justify-start gap-3 md:gap-5 font-bold text-lg sm:text-xl md:text-2xl">
         <Button
-          onClick={() => router.back()}
+          aria-label="Back to home"
+          onClick={() => router.push("/")}
           variant={"ghost"}
           className={"cursor-pointer"}
         >
@@ -40,18 +42,9 @@ const ViewBlogs = () => {
       </div>
 
       <div className="mt-8 flex flex-col gap-4 md:gap-6 w-full max-w-4xl mx-auto">
-        <Blog
-          arr={["Node.js", "React", "JavaScript"]}
-          title="How to Send Emails in Node.js Using Nodemailer"
-          publishedDate="March 15, 2026"
-          url="https://medium.com/@sravansurya/how-to-send-emails-in-node-js-using-nodemailer-8b1dd48e871a"
-        />
-        <Blog
-          arr={["Node.js", "Redis", "Jwt", "Backend Development"]}
-          title="How I Solved JWT Logout Security Using Redis Token Blacklisting"
-          publishedDate="March 25, 2026"
-          url="https://medium.com/@sravansurya/how-i-solved-jwt-logout-security-using-redis-token-blacklisting-24377e81d4fe"
-        />
+        {articles.map((article) => (
+          <Blog key={article.slug} {...article} />
+        ))}
       </div>
     </BlurFadeIn>
   );
