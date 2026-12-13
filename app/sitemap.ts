@@ -1,30 +1,20 @@
+import { siteUrl } from "@/lib/site";
 import type { MetadataRoute } from "next";
 import { articles } from "@/lib/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://sravansurya.in";
-
-  const paths = [
-    "/",
-    "/AboutMe",
-    "/Projects",
-    "/Skills",
-    "/SocailMedia",
-    "/view-blogs",
-    "/ViewProject",
-  ];
+  const paths = ["/", "/view-blogs", "/view-projects"];
 
   const pages: MetadataRoute.Sitemap = paths.map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
+    url: `${siteUrl}${path}`,
     changeFrequency: "monthly",
     priority: path === "/" ? 1 : 0.8,
   }));
   return [
     ...pages,
     ...articles.map(({ slug }) => ({
-      url: `${baseUrl}/blog/${slug}`,
-      images: [`${baseUrl}/blog/${slug}/0.png`],
+      url: `${siteUrl}/blog/${slug}`,
+      images: [`${siteUrl}/blog/${slug}/0.png`],
     })),
   ];
 }

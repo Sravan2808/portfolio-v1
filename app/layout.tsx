@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -31,14 +32,14 @@ const portfolioDescription =
   "I’m Sravan Surya, a full-stack developer building web apps and exploring AI. I share my projects and write about what I learn along the way.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sravansurya.in"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: portfolioTitle,
     template: "%s | Sravan Surya",
   },
   description: portfolioDescription,
   applicationName: "Sravan Surya",
-  authors: [{ name: "Sravan Surya", url: "https://sravansurya.in" }],
+  authors: [{ name: "Sravan Surya", url: siteUrl }],
   creator: "Sravan Surya",
   keywords: ["Sravan Surya", "SravanSurya", "sravansurya", "Sravan Surya portfolio"],
   alternates: { canonical: "/" },
@@ -46,9 +47,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
-  },
-  verification: {
-    google: "google91b5da405e92df6e.html",
   },
   icons: {
     icon: "/favicon.ico",

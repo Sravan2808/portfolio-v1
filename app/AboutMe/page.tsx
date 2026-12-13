@@ -18,22 +18,24 @@ import BlurFadeIn from "@/components/BlurFadeIn";
 const AboutMe = () => {
   return (
     <BlurFadeIn className="px-5 py-3 mt-5 rounded-lg">
-      <p className="font-normal">
-        Hey, I'm Sravan Surya a{" "}
-        <span className="font-bold text-primary-foreground">
-          full-stack developer
-        </span>{" "}
-        who enjoys building modern web apps where clean design, performance, and
-        great user experience come together.
-      </p>
-      <p className="font-normal">
-        I mostly work with{" "}
-        <span className="text-primary-foreground font-bold">
-          JavaScript,TypeScript, React, Next.js, Node.js, PostgreSQL and MongoDB
-        </span>
-        , and I'm always open to learning new technologies and growing through
-        new opportunities.
-      </p>
+      <div data-nosnippet="">
+        <p className="font-normal">
+          Hey, I'm Sravan Surya a{" "}
+          <span className="font-bold text-primary-foreground">
+            full-stack developer
+          </span>{" "}
+          who enjoys building modern web apps where clean design, performance, and
+          great user experience come together.
+        </p>
+        <p className="font-normal">
+          I mostly work with{" "}
+          <span className="text-primary-foreground font-bold">
+            JavaScript,TypeScript, React, Next.js, Node.js, PostgreSQL and MongoDB
+          </span>
+          , and I'm always open to learning new technologies and growing through
+          new opportunities.
+        </p>
+      </div>
 
       <div className="mt-3 flex  flex-nowrap items-center justify-start gap-1 overflow-x-hidden pb-1 sm:flex-wrap sm:overflow-visible sm:gap-3">
         <Button

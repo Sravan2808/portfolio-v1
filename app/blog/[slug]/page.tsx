@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,7 +27,7 @@ function findArticle(slug: string) {
   return articles.find((article) => article.slug === slug) ?? notFound();
 }
 
-const author = { name: "Sravan Surya", url: "https://sravansurya.in" };
+const author = { name: "Sravan Surya", url: siteUrl };
 
 function articleDetails({ slug, publishedDate }: (typeof articles)[number]) {
   const url = `${author.url}/blog/${slug}`;
