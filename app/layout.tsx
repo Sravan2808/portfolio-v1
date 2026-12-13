@@ -26,7 +26,7 @@ const myFont = localFont({
   ],
 });
 
-const portfolioTitle = "Sravan Surya | Full-Stack Developer";
+const portfolioTitle = "Sravan Surya";
 const portfolioDescription =
   "I’m Sravan Surya, a full-stack developer building web apps and exploring AI. I share my projects and write about what I learn along the way.";
 
