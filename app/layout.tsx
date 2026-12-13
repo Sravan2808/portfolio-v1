@@ -26,14 +26,17 @@ const myFont = localFont({
   ],
 });
 
+const portfolioTitle = "Sravan Surya | Full-Stack Developer";
+const portfolioDescription =
+  "I’m Sravan Surya, a full-stack developer building web apps and exploring AI. I share my projects and write about what I learn along the way.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://sravansurya.in"),
   title: {
-    default: "Sravan Surya (SravanSurya) | Portfolio",
+    default: portfolioTitle,
     template: "%s | Sravan Surya",
   },
-  description:
-    "Sravan Surya's portfolio. Design. Develop. Deploy. A showcase of my work, skills, and passion for technology.",
+  description: portfolioDescription,
   applicationName: "Sravan Surya",
   authors: [{ name: "Sravan Surya", url: "https://sravansurya.in" }],
   creator: "Sravan Surya",
@@ -55,17 +58,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Sravan Surya",
-    title: "Sravan Surya | Portfolio",
-    description:
-      "Design. Develop. Deploy. A showcase of my work, skills, and passion for technology.",
+    title: portfolioTitle,
+    description: portfolioDescription,
     url: "/",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sravan Surya | Portfolio",
-    description:
-      "Design. Develop. Deploy. A showcase of my work, skills, and passion for technology.",
+    title: portfolioTitle,
+    description: portfolioDescription,
     images: ["/images/og-image.png"],
   },
 };
