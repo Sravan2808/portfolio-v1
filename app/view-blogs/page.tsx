@@ -1,4 +1,5 @@
 "use client";
+import ListingPreview from "@/components/ListingPreview";
 import FilteredListing from "@/components/FilteredListing";
 import { newestArticles } from "@/lib/articles";
 import Blog from "@/components/Blog";
@@ -20,14 +21,14 @@ export default function ViewBlogs() {
       items={taggedArticles}
     >
       {(results) => (
-        <div
-          aria-live="polite"
+        <ListingPreview
+          images={results.map((item) => `/blog/${item.slug}/0.png`)}
           className="mt-6 sm:mt-8 flex flex-col gap-4 md:gap-6 w-full max-w-4xl mx-auto"
         >
           {results.map((article) => (
             <Blog key={article.slug} {...article} />
           ))}
-        </div>
+        </ListingPreview>
       )}
     </FilteredListing>
   );
