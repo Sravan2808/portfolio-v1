@@ -33,7 +33,7 @@ export default function ViewProjects() {
           {" "}
           <div
             aria-live="polite"
-            className="mt-8 flex flex-col md:flex-row h-fit relative items-center gap-10 md:flex-wrap justify-between rounded-lg p-4 md:border-2 md:border-gray-500 md:hover:border-gray-100/70 md:border-dashed"
+            className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 [&>*]:w-full"
           >
             {results.map((project) => (
               <Project
@@ -51,14 +51,14 @@ export default function ViewProjects() {
                 href="https://github.com/Sravan2808"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-[300px] h-[340px] relative border border-stone-700/60 border-dashed rounded-lg p-[5px] cursor-pointer max-w-full flex items-center justify-center group overflow-hidden bg-stone-900/20 hover:bg-stone-800/80 transition-all duration-500 ease-out"
+                className="w-full min-h-[340px] relative border border-stone-700/60 border-dashed rounded-lg p-[5px] cursor-pointer max-w-full flex items-center justify-center group overflow-hidden bg-stone-900/20 hover:bg-stone-800/80 transition-all duration-500 ease-out"
               >
                 {/* Default State */}
                 <div className="flex flex-col items-center justify-center transition-all duration-500 group-hover:scale-95 group-hover:opacity-0 absolute inset-0">
                   <div className="w-16 h-16 rounded-full bg-stone-800 flex items-center justify-center mb-4 border border-stone-700">
                     <SiGithub className="text-3xl text-stone-400" />
                   </div>
-                  <h2 className="text-xl flex items-center gap-2 font-bold text-stone-500">
+                  <h2 className="px-1 text-xl flex items-center gap-2 font-bold text-stone-500">
                     More Projects{" "}
                     <FaArrowRightLong className="mt-[2px] -rotate-[33deg]" />
                   </h2>
@@ -76,8 +76,8 @@ export default function ViewProjects() {
               </Link>
             )}
           </div>
-          <div className="flex flex-col items-center justify-center p-8 mt-4">
-            <h1 className="text-lg text-stone-400 flex items-center gap-2">
+          <div className="flex flex-col items-center justify-center py-8 mt-4">
+            <h1 className="text-base sm:text-lg text-stone-400 flex flex-wrap justify-center items-center gap-2">
               For more cool projects, visit my
               <Link
                 href="https://github.com/Sravan2808"

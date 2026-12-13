@@ -22,7 +22,7 @@ export default function ViewBlogs() {
       {(results) => (
         <div
           aria-live="polite"
-          className="mt-8 flex flex-col gap-4 md:gap-6 w-full max-w-4xl mx-auto"
+          className="mt-6 sm:mt-8 flex flex-col gap-4 md:gap-6 w-full max-w-4xl mx-auto"
         >
           {results.map((article) => (
             <Blog key={article.slug} {...article} />
