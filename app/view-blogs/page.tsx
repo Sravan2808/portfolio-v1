@@ -1,4 +1,5 @@
 "use client";
+import { blogImage } from "@/lib/media";
 import ListingPreview from "@/components/ListingPreview";
 import FilteredListing from "@/components/FilteredListing";
 import { newestArticles } from "@/lib/articles";
@@ -22,7 +23,7 @@ export default function ViewBlogs() {
     >
       {(results) => (
         <ListingPreview
-          images={results.map((item) => `/blog/${item.slug}/0.png`)}
+          images={results.map((item) => blogImage(item.slug))}
           className="mt-6 sm:mt-8 flex flex-col gap-4 md:gap-6 w-full max-w-4xl mx-auto"
         >
           {results.map((article) => (

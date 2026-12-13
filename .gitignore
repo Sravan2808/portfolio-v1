@@ -21,6 +21,7 @@
 /build
 
 # misc
+/.media-backup/
 .DS_Store
 *.pem
 

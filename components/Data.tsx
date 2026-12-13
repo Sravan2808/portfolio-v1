@@ -1,3 +1,4 @@
+import { imageUrl } from "@/lib/media";
 import {
   SiGithub,
   SiLeetcode,
@@ -215,12 +216,14 @@ export const skills = [
   },
 ];
 
+const videoBase = "https://res.cloudinary.com/ueubhtqx/video/upload/f_auto,q_auto";
+
 export const projects = [
   {
     slug: "BattleAiArena",
     title: "Battle AI Arena",
-    background: "/images/purple.jpeg",
-    previewImage: "/images/Coming Soon.jpeg", // no preview image yet
+    background: imageUrl("/images/purple.jpeg"),
+    previewImage: imageUrl("/images/Coming Soon.jpeg"), // no preview image yet
     demoVideo: null, // no demo video yet
     githubUrl: "https://github.com/Sravan2808/BattleAiArena",
     websiteUrl: "",
@@ -253,9 +256,9 @@ export const projects = [
   {
     slug: "s2chat",
     title: "S2Chat",
-    background: "/images/GreenComic.jpeg",
-    previewImage: "/images/S2Chat.png",
-    demoVideo: "/Videos/demo/S2Chat.mp4",
+    background: imageUrl("/images/GreenComic.jpeg"),
+    previewImage: imageUrl("/images/S2Chat.png"),
+    demoVideo: `${videoBase}/v1797173598/S2Chat.mp4`,
     githubUrl: "https://github.com/Sravan2808/GenAiChat",
     websiteUrl: "https://genaichat.onrender.com/ui",
     description: ` S2Chat (AI-Powered Chat Tool) | React, Node.js, Express, WebSockets, Redux
@@ -323,8 +326,8 @@ Designed a highly interactive and responsive user interface using modern UI comp
   {
     slug: "leetlab",
     title: "LeetLab",
-    background: "/images/ComicYellow.jpeg",
-    previewImage: "/images/LeetLab.png",
+    background: imageUrl("/images/ComicYellow.jpeg"),
+    previewImage: imageUrl("/images/LeetLab.png"),
     demoVideo: null, // no demo video yet
     githubUrl: "https://github.com/Sravan2808/LeetLab",
     websiteUrl: "",
@@ -378,8 +381,8 @@ An admin-only problem management system was developed using Prisma, allowing eff
   {
     slug: "devmatch",
     title: "DevMatch",
-    background: "/images/Blue.jpeg",
-    previewImage: "/images/devMatch.png",
+    background: imageUrl("/images/Blue.jpeg"),
+    previewImage: imageUrl("/images/devMatch.png"),
     demoVideo: null, // no demo video yet
     githubUrl: "https://github.com/Sravan2808/DevTinder",
     websiteUrl: "https://devtinder-ebgf.onrender.com/",
@@ -437,9 +440,9 @@ The application was successfully deployed on AWS EC2, configured with Nginx for 
   {
     slug: "TodoApp",
     title: "TodoApp",
-    background: "/images/Black.jpeg",
-    previewImage: "/images/Todo.png",
-    demoVideo: "/Videos/demo/Todo.mp4",
+    background: imageUrl("/images/Black.jpeg"),
+    previewImage: imageUrl("/images/Todo.png"),
+    demoVideo: `${videoBase}/v1797173547/Todo.mp4`,
     githubUrl: "https://github.com/Sravan2808/Todo-Nextjs",
     websiteUrl: "https://todo-nextjs-three-gray.vercel.app/",
     description: `A modern, production-ready full-stack application built with Next.js (App Router) and React, designed for efficient task management with a scalable architecture.
@@ -487,8 +490,8 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "Drizzle_Url_Shortner",
     title: "Drizzle URL Shortener",
-    background: "/images/BrightBlue.jpeg",
-    previewImage: "/images/url.png",
+    background: imageUrl("/images/BrightBlue.jpeg"),
+    previewImage: imageUrl("/images/url.png"),
     demoVideo: null, // no demo video yet
     githubUrl: "https://github.com/Sravan2808/Drizzle_Url_Shortner",
     websiteUrl: "",
@@ -535,9 +538,9 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "Mojito-CockTails",
     title: "Mojito Cocktails",
-    background: "/images/Darkgreen.jpeg",
-    previewImage: "/images/MockTail.png",
-    demoVideo: "/Videos/demo/Mojito.mp4", // no demo video yet
+    background: imageUrl("/images/Darkgreen.jpeg"),
+    previewImage: imageUrl("/images/MockTail.png"),
+    demoVideo: `${videoBase}/v1797173564/Mojito.mp4`,
     githubUrl: "https://github.com/Sravan2808/Mojito-CockTails",
     websiteUrl: "https://mojito-cock-tails.vercel.app/",
     description: `Built a modern, animated single-page web application using React 19 and Vite, designed to showcase a cocktail bar experience with visually engaging sections. The application leverages Tailwind CSS for efficient, utility-first styling and integrates GSAP for smooth, high-performance animations that enhance user interaction. It features a well-structured component-based architecture, including sections like Navbar, Hero, About, Menu, Cocktails, Art gallery, and Contact, creating a seamless browsing experience. Additionally, react-responsive is used to ensure full responsiveness across devices, making the application visually appealing and accessible on all screen sizes.`,
@@ -573,9 +576,9 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "obys-agency",
     title: "Obys Agency",
-    background: "/images/Red.jpeg",
-    previewImage: "/images/obys.png",
-    demoVideo: "/Videos/demo/obys.mp4", // no demo video yet
+    background: imageUrl("/images/Red.jpeg"),
+    previewImage: imageUrl("/images/obys.png"),
+    demoVideo: `${videoBase}/v1797173554/obys.mp4`,
     githubUrl: "https://github.com/Sravan2808/obys-agency",
     websiteUrl: "https://obys-agency-mocha-alpha.vercel.app/",
     description: `Developed an interactive and high-performance landing page for Obys Agency, focused on delivering a visually rich and immersive user experience. Implemented smooth scrolling using Locomotive Scroll and integrated GSAP to create dynamic text and image animations, enhancing overall UI/UX. The application is fully responsive across mobile and desktop devices, with performance optimizations such as lazy loading to ensure faster load times. A custom video player with advanced controls was added to provide seamless media interaction. Additionally, engaging features like interactive cursor effects, magnetic navigation elements, and a gooey effect on project visuals (desktop only) were incorporated to create a modern and captivating frontend experience.`,
@@ -621,9 +624,9 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "Productivity_DashBoard",
     title: "Productivity DashBoard",
-    background: "/images/orange.jpeg",
-    previewImage: "/images/Productive.png",
-    demoVideo: "/Videos/demo/Productivity.mp4",
+    background: imageUrl("/images/orange.jpeg"),
+    previewImage: imageUrl("/images/Productive.png"),
+    demoVideo: `${videoBase}/v1797174023/Productivity.mp4`,
     githubUrl: "https://github.com/Sravan2808/Productivity_DashBoard",
     websiteUrl: "https://sravan2808.github.io/Productivity_DashBoard/",
     description: `Developed a single-page Productivity Dashboard web application that serves as a personal daily workspace with multiple integrated tools to enhance efficiency and planning. The application is built using HTML, CSS, and JavaScript, featuring a modular structure with interactive full-screen panels for tools like Todo List, Daily Planner, Motivation Quotes, Pomodoro Timer, and Daily Goals. It allows users to manage tasks and schedule hourly plans with localStorage persistence for a seamless experience. The dashboard also includes a Pomodoro timer with work and break sessions, live date and time updates, and real-time weather information fetched via an external API. Additionally, it supports dynamic theme switching and smooth UI interactions, making it a lightweight yet powerful client-side productivity solution.`,

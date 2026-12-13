@@ -1,5 +1,6 @@
 "use client";
 
+import { imageUrl } from "@/lib/media";
 import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -12,7 +13,7 @@ const NotFoundPage = () => {
         <div className="w-full relative overflow-hidden rounded-lg border border-stone-700 bg-stone-900 shadow-xl max-w-lg sm:max-w-2xl lg:max-w-3xl aspect-video">
           <Image
             className="w-full h-full object-cover"
-            src="/images/404.jpeg"
+            src={imageUrl("/images/404.jpeg")}
             alt="404 Not Found"
             width={1920}
             height={1080}

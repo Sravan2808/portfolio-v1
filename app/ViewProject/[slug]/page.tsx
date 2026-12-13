@@ -1,5 +1,6 @@
 "use client";
 
+import { imageUrl } from "@/lib/media";
 import Image from "next/image";
 import ArrowIcon from "@/components/ArrowIcon";
 import { Button } from "@/components/ui/button";
@@ -57,7 +58,7 @@ const ViewProject = () => {
           ) : (
             <Image
               className="w-full h-auto object-cover"
-              src="/images/Chill Mario.gif"
+              src={imageUrl("/images/Chill Mario.gif")}
               alt={`${project.title} Preview`}
               width={1920}
               height={1080}

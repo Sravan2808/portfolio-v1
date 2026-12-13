@@ -1,3 +1,4 @@
+import { blogImage } from "@/lib/media";
 import Image from "next/image";
 export const intro = (
   <>
@@ -258,7 +259,7 @@ export const sections = [
         </pre>
         <figure>
           <Image
-            src="/blog/nodemailer/1.png"
+            src={blogImage("nodemailer", "1.png")}
             alt="Email function call"
             width={1024}
             height={226}
@@ -283,7 +284,7 @@ export const sections = [
         </p>
         <figure>
           <Image
-            src="/blog/nodemailer/2.png"
+            src={blogImage("nodemailer", "2.png")}
             alt="Postman request and success response"
             width={1024}
             height={345}
@@ -293,7 +294,7 @@ export const sections = [
         </figure>
         <figure>
           <Image
-            src="/blog/nodemailer/3.png"
+            src={blogImage("nodemailer", "3.png")}
             alt="Postman email test"
             width={1024}
             height={663}
@@ -303,7 +304,7 @@ export const sections = [
         </figure>
         <figure>
           <Image
-            src="/blog/nodemailer/4.png"
+            src={blogImage("nodemailer", "4.png")}
             alt="Delivered test email in Gmail"
             width={785}
             height={431}

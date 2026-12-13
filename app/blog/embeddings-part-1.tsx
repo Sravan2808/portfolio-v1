@@ -1,3 +1,4 @@
+import { blogImage } from "@/lib/media";
 import Link from "next/link";
 import Image from "next/image";
 export const intro = (
@@ -230,7 +231,7 @@ export const sections = [
         </div>
         <figure>
           <Image
-            src="/blog/embeddings-part-1/gemini-svg_(1).svg"
+            src={blogImage("embeddings-part-1", "gemini-svg_(1).svg")}
             alt="Word clusters plotted on a two-dimensional map"
             width={680}
             height={460}
@@ -276,7 +277,7 @@ export const sections = [
         </p>
         <figure>
           <Image
-            src="/blog/embeddings-part-1/Embedding.png"
+            src={blogImage("embeddings-part-1", "Embedding.png")}
             alt="Embedding dimensions"
             width={680}
             height={460}
@@ -376,7 +377,7 @@ export const sections = [
         </div>
         <figure>
           <Image
-            src="/blog/embeddings-part-1/cosine.png"
+            src={blogImage("embeddings-part-1", "cosine.png")}
             alt="Cosine similarity at different angles"
             width={680}
             height={460}
