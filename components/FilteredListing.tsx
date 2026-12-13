@@ -58,7 +58,7 @@ export default function FilteredListing<T>({
       <div
         role="group"
         aria-label="Filter by topic"
-        className="mt-9 sm:mt-14 flex flex-wrap gap-2 sm:gap-3"
+        className="mt-6 sm:mt-14 grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3"
       >
         {[["All", items.length] as const, ...visible].map(([name, count]) => (
           <button
@@ -66,7 +66,7 @@ export default function FilteredListing<T>({
             type="button"
             aria-pressed={selected === name}
             onClick={() => setSelected(name)}
-            className="flex cursor-pointer items-center gap-3 rounded-full bg-neutral-800 px-3 py-1.5 text-sm sm:text-base text-neutral-400 transition-colors hover:text-white aria-pressed:bg-neutral-300 aria-pressed:text-neutral-900"
+            className="flex cursor-pointer items-center justify-between gap-1 sm:gap-3 rounded-full bg-neutral-800 px-2.5 sm:px-3 py-2 sm:py-1.5 text-sm sm:text-base text-neutral-400 transition-colors hover:text-white aria-pressed:bg-neutral-300 aria-pressed:text-neutral-900"
           >
             {name}
             <span className="min-w-6 rounded-full bg-black/50 px-1.5 text-xs in-aria-pressed:bg-black/15">
@@ -86,7 +86,7 @@ export default function FilteredListing<T>({
                 setSelected("All");
               setExpanded(!expanded);
             }}
-            className="cursor-pointer rounded-full bg-neutral-800 px-3 py-1.5 text-sm sm:text-base text-neutral-400 hover:text-white"
+            className="col-span-2 justify-self-center cursor-pointer rounded-full bg-neutral-800 px-3 py-2 sm:py-1.5 text-sm sm:text-base text-neutral-400 hover:text-white"
           >
             {expanded ? "Show less" : `${topics.length - limit} Show all`}
           </button>
