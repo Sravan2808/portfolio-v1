@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,7 @@ interface ScrollToTopProps {
 
 const ScrollToTop = ({ className, showAfter = 100 }: ScrollToTopProps) => {
   const [isVisible, setIsVisible] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,20 +48,20 @@ const ScrollToTop = ({ className, showAfter = 100 }: ScrollToTopProps) => {
       aria-label="Scroll to top"
       tabIndex={isVisible ? 0 : -1}
       initial={false}
+      whileTap={isVisible && !reducedMotion ? { scale: 0.94 } : undefined}
       animate={{
         opacity: isVisible ? 1 : 0,
-        y: isVisible ? 0 : 8,
-        scale: isVisible ? 1 : 0.98,
+        y: isVisible || reducedMotion ? 0 : 8,
+        scale: isVisible || reducedMotion ? 1 : 0.98,
         pointerEvents: isVisible ? "auto" : "none",
       }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+      transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeOut" }}
     >
       <div
         className={cn(
-          "flex items-center justify-center w-full h-full cursor-pointer",
+          "flex h-full w-full cursor-pointer items-center justify-center",
           "rounded-[8px] border border-border",
-          "bg-nonHover group-hover:bg-hover",
-          "transition duration-300",
+          "bg-nonHover group-hover:bg-current group-focus-visible:bg-current motion-safe:transition-colors",
           // Tap highlight removed on touch devices to avoid sticky highlight
           "touch-manipulation select-none",
         )}
@@ -71,7 +72,7 @@ const ScrollToTop = ({ className, showAfter = 100 }: ScrollToTopProps) => {
           strokeWidth="0"
           viewBox="0 0 512 512"
           // Icon scales with button: 20px on mobile, 22px on sm, 24px on md+
-          className="w-5 h-5 sm:w-[22px] sm:h-[22px] md:w-6 md:h-6 text-background"
+          className="h-5 w-5 text-background group-hover:text-black group-focus-visible:text-black motion-safe:transition-colors sm:h-[22px] sm:w-[22px] md:h-6 md:w-6"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
         >

@@ -12,7 +12,7 @@ const Footer = () => {
         />
 
         <div className="relative z-10 w-full p-10 flex flex-col justify-center items-center gap-4 text-gray-300">
-          <h2 className="absolute bottom-0 left-0 right-0 translate-y-[35%] text-[clamp(76px,25vw,240px)] text-center text-white/65 tracking-tighter mx-auto items-center">
+          <h2 className="absolute bottom-0 left-0 right-0 translate-y-[35%] text-[clamp(84px,28vw,240px)] text-center text-white/65 tracking-tighter mx-auto items-center sm:text-[clamp(76px,25vw,240px)]">
             SRVN
           </h2>
 
