@@ -34,13 +34,12 @@ export default function LastPlayed() {
     });
     observer.observe(anchor, { childList: true, subtree: true, attributeFilter: ["href"] });
 
-    const wide = window.matchMedia("(min-width: 1024px)");
     let request: AbortController | undefined;
     let timer: number | undefined;
     async function refresh() {
       window.clearTimeout(timer);
       request?.abort();
-      if (!wide.matches || document.hidden) return;
+      if (document.hidden) return;
       const controller = new AbortController();
       request = controller;
       try {
@@ -53,14 +52,12 @@ export default function LastPlayed() {
         if (!controller.signal.aborted) timer = window.setTimeout(refresh, 15000);
       }
     }
-    wide.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
     refresh();
     return () => {
       observer.disconnect();
       request?.abort();
       window.clearTimeout(timer);
-      wide.removeEventListener("change", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
@@ -75,12 +72,12 @@ export default function LastPlayed() {
         href={track?.link ?? "https://open.spotify.com/"}
         target="_blank"
         rel="noopener noreferrer"
-        className="group mt-8 hidden w-fit max-w-full items-center gap-2 text-sm text-secondary lg:flex"
+        className="group mt-6 flex w-fit max-w-full items-center gap-2 text-sm text-secondary sm:mt-8"
       >
         <Image src="/spotify.svg" alt="Spotify" width={16} height={16} className="shrink-0" />
         <span
           aria-live="polite"
-          className="peer relative min-w-0 truncate pb-0.5 empty:hidden after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
+          className="peer relative min-w-0 break-words pb-0.5 empty:hidden lg:truncate after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
         >{track && `${track.playing ? "Now Playing" : "Last Played"} — ${track.title}`}</span>
         <span className="hidden peer-empty:inline">
           No track available
