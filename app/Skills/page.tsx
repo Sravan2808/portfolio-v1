@@ -18,6 +18,7 @@ const Skills = () => {
         {skills.map((skill) => (
           <Button
             key={skill.name}
+            data-hover-sound="bubble"
             variant="outline"
             onClick={() => sendToBack(skill.url)}
             className="flex items-center text-sm md:text-base text-gray-400 cursor-pointer border-gray-400/75 bg-transparent gap-1.5 sm:gap-2 h-9 sm:h-10 px-3 sm:px-4"

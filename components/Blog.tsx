@@ -14,7 +14,7 @@ const Blog = ({ arr, title, publishedDate, slug }: BlogProps) => {
     <Link
       data-type="blog"
       href={`/blog/${slug}`}
-      className="group w-full flex flex-col cursor-pointer h-fit relative items-start justify-between rounded-xl sm:rounded-lg p-4 sm:p-5 border border-gray-800 md:border-2 md:border-gray-500 md:hover:border-gray-100/70 md:border-dashed hover:bg-stone-900 md:hover:bg-transparent transition-all"
+      className="group w-full flex flex-col cursor-pointer h-fit relative items-start justify-between rounded-xl sm:rounded-lg p-4 sm:p-5 border border-gray-800 hover:bg-stone-900 transition-all"
     >
       <div className="flex justify-between w-full items-start gap-4">
         <h1 className="font-bold text-base sm:text-lg lg:text-xl leading-snug text-gray-100 group-hover:text-white transition-colors">

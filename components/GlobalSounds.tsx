@@ -5,7 +5,7 @@ import { useEffect } from "react";
 export function GlobalSounds() {
   useEffect(() => {
     // Preload audio objects with URL-encoded spaces
-    const clickSound = new Audio("/audio/Menu%20Notification.mp3");
+    const clickSound = new Audio("/audio/mixkit-plastic-bubble-click-1124.wav");
     const whooshSound = new Audio("/audio/Whoosh%202.mp3");
     const glitchSound = new Audio("/audio/Fast%20Glitch%201.mp3");
 
@@ -29,6 +29,13 @@ export function GlobalSounds() {
       });
     };
 
+    const handleHover = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+      const button = event.target.closest('[data-hover-sound="bubble"]');
+      if (!button || (event.relatedTarget instanceof Node && button.contains(event.relatedTarget))) return;
+      playSound(clickSound);
+    };
+
     const handleInteraction = (e: MouseEvent) => {
       let target = e.target as HTMLElement | null;
       let shouldPlayClick = false;
@@ -37,21 +44,19 @@ export function GlobalSounds() {
 
       // Bubble up to check for specific elements or styles
       while (target && target !== document.body) {
-        // If it's a project or blog link/card (adjust class/ID check based on your actual HTML)
-        // Checking common attributes or text contexts for projects and blogs
+        if (target.closest('[data-type="project"], [data-type="blog"], a[href^="/blog/"], a[href*="/Blogs"], a[href*="/Projects"], a[href*="/ViewProject/"]')) {
+          playSound(clickSound);
+          return;
+        }
+
         const isGlitch = target.closest('[data-type="glitch"]');
-        const isProjectOrBlog =
-          target.closest('[data-type="project"]') ||
-          target.closest('[data-type="blog"]') ||
-          target.closest('[data-type="whoosh"]') ||
-          target.closest('a[href*="/Projects"]') ||
-          target.closest('a[href*="/Blogs"]');
+        const usesWhoosh = target.closest('[data-type="whoosh"]');
 
         if (isGlitch) {
           shouldPlayGlitch = true;
           shouldPlayClick = false;
           break;
-        } else if (isProjectOrBlog) {
+        } else if (usesWhoosh) {
           shouldPlayWhoosh = true;
           shouldPlayClick = false; // Override default click
           break;
@@ -83,9 +88,11 @@ export function GlobalSounds() {
 
     // Trigger on mousedown instead of click for instant feedback
     document.addEventListener("mousedown", handleInteraction);
+    document.addEventListener("pointerover", handleHover);
 
     return () => {
       document.removeEventListener("mousedown", handleInteraction);
+      document.removeEventListener("pointerover", handleHover);
     };
   }, []);
 

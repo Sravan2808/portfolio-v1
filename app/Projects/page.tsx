@@ -11,16 +11,16 @@ const Projects = () => {
   return (
     <section className="px-5 py-3 mt-3 mb-5 rounded-lg">
       <h1 className="font-bold text-2xl mb-3">Projects</h1>
-      <div className="flex flex-col md:flex-row h-fit relative items-center gap-10 md:flex-wrap justify-between rounded-lg p-4 md:border-2 md:border-gray-500 md:hover:border-gray-100/70 md:border-dashed">
+      <div className="relative flex h-fit flex-col items-center justify-between gap-10 p-4 md:flex-row md:flex-wrap lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-6 lg:p-0">
         {projects.slice(0, 4).map((project) => (
-          <BlurFadeIn key={project.slug} className="w-full sm:w-[300px] max-w-full" blurPx={0}>
-          <Project
-            slug={project.slug}
-            Title={project.title}
-            Background={project.background}
-            PreviewImage={project.previewImage}
-            Content={project.description.slice(0, 120) + "..."}
-          />
+          <BlurFadeIn key={project.slug} className="w-full min-w-0 max-w-full sm:w-[300px] lg:w-full">
+            <Project
+              slug={project.slug}
+              Title={project.title}
+              Background={project.background}
+              PreviewImage={project.previewImage}
+              Content={project.summary}
+            />
           </BlurFadeIn>
         ))}
       </div>
