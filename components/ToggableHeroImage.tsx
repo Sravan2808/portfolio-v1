@@ -2,7 +2,8 @@
 
 import { imageUrl } from "@/lib/media";
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { preload } from "react-dom";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   MorphingDialog,
   MorphingDialogTrigger,
@@ -15,12 +16,21 @@ import { MdLoop } from "react-icons/md";
 import Time from "@/components/Time";
 import { CiStopwatch } from "react-icons/ci";
 import { FlipWords } from "@/components/ui/flip-words";
-import Link from "next/link";
 import VisitorCount from "./VisitorsCount";
 import MascotOverlay from "@/components/MascotOverlay";
 
+// The preview is at most 112 CSS pixels wide, including on high-density screens.
+const thumbnail = (url: string) =>
+  url.replace("/upload/", "/upload/f_auto,q_auto,w_336,c_limit/");
+
 const ToggableHeroImage = () => {
   const [isFirst, setIsFirst] = useState<boolean>(true);
+
+  const reduced = useReducedMotion();
+  const transition = {
+    duration: reduced ? 0 : 0.38,
+    ease: [0.22, 1, 0.36, 1] as const,
+  };
 
   const currentImage = isFirst
     ? imageUrl("/images/hero2-base.jpg")
@@ -28,60 +38,55 @@ const ToggableHeroImage = () => {
   const currentOverlay = isFirst
     ? imageUrl("/images/hero2-shine.png")
     : imageUrl("/images/hero1-lighter.png");
+  const preview = thumbnail(currentImage);
+  preload(preview, { as: "image", fetchPriority: "high" });
+
+  async function switchPortrait() {
+    const next = isFirst ? "hero1" : "hero2";
+    const base = imageUrl(`/images/${next}-base.jpg`);
+    const overlay = imageUrl(isFirst ? "/images/hero1-lighter.png" : "/images/hero2-shine.png");
+    // Keep the previous portrait visible until the replacement is ready.
+    const decode = (url: string) => {
+      const image = new Image();
+      image.src = thumbnail(url);
+      return image.decode();
+    };
+    try {
+      await Promise.all([decode(base), decode(overlay).catch(() => {})]);
+      setIsFirst(!isFirst);
+    } catch {
+      // Keep the current portrait on a failed download.
+    }
+  }
 
   return (
     <>
       <MorphingDialog>
-        <div className="p-1 flex items-center justify-center rounded-3xl border-2 border-zinc-300/25 overflow-hidden">
-          <MorphingDialogTrigger className="flex cursor-pointer relative w-28 h-28 md:w-30 md:h-30">
-            <AnimatePresence mode="wait">
+        <div className="flex shrink-0 self-start items-center justify-center rounded-2xl border border-white/20 p-1">
+          <MorphingDialogTrigger className="relative flex size-20 cursor-pointer overflow-hidden rounded-xl min-[390px]:size-24 sm:size-28">
+            <AnimatePresence initial={false}>
               <motion.div
                 key={currentImage}
-                initial={{
-                  opacity: 0,
-                  scale: 1.1,
-                  filter:
-                    "brightness(2) contrast(2) saturate(200%) hue-rotate(90deg)",
-                }}
-                animate={{
-                  opacity: [0, 1, 0.8, 1, 0.9, 1],
-                  x: [0, -8, 8, -4, 4, 0],
-                  y: [0, 8, -8, 4, -4, 0],
-                  skewX: [0, 20, -20, 10, -10, 0],
-                  filter: [
-                    "brightness(2) contrast(2) saturate(200%) hue-rotate(90deg)",
-                    "brightness(0.5) invert(1) hue-rotate(-90deg) blur(2px)",
-                    "brightness(1.5) contrast(1.5) saturate(150%) hue-rotate(45deg)",
-                    "brightness(1.2) contrast(1.2) saturate(120%) blur(1px)",
-                    "brightness(1) contrast(1) saturate(100%) hue-rotate(0deg)",
-                    "brightness(1) contrast(1) saturate(100%) hue-rotate(0deg)",
-                  ],
-                }}
-                exit={{
-                  opacity: 0,
-                  scale: 1.1,
-                  x: [0, 15, -15, 0],
-                  skewX: [0, 30, -30, 0],
-                  filter: "brightness(2) invert(1) hue-rotate(180deg)",
-                  transition: { duration: 0.15, ease: "linear" },
-                }}
-                transition={{ duration: 0.35, ease: "linear" }}
+                initial={{ opacity: 0, scale: 1.035 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={transition}
                 className="absolute inset-0"
               >
                 <div className="relative h-full w-full">
                   <MorphingDialogImage
                     key={`trigger-${currentImage}`}
-                    className="block h-full w-full rounded-3xl object-cover"
-                    src={currentImage}
+                    className="block h-full w-full rounded-xl object-cover"
+                    src={preview}
                     alt="Hero"
                   />
-                  <MascotOverlay src={currentOverlay} strength={5} />
+                  <MascotOverlay src={thumbnail(currentOverlay)} />
                 </div>
               </motion.div>
             </AnimatePresence>
           </MorphingDialogTrigger>
           <MorphingDialogContainer>
-            <MorphingDialogContent className="relative w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-3xl overflow-hidden shadow-xl">
+            <MorphingDialogContent className="relative aspect-square w-[min(300px,calc(100vw-2rem),calc(100dvh-2rem))] overflow-hidden rounded-3xl shadow-xl sm:w-[min(500px,calc(100vw-2rem),calc(100dvh-2rem))]">
               <MorphingDialogImage
                 key={`content-${currentImage}`}
                 src={currentImage}
@@ -94,36 +99,48 @@ const ToggableHeroImage = () => {
         </div>
       </MorphingDialog>
 
-      <div className="flex flex-col justify-center translate-y-1">
-        <h1 className="font-bold text-2xl md:text-3xl">Sravan Surya</h1>
-
-        <Link
-          href="https://x.com/SS19732004"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm md:text-lg hover:underline"
-        >
-          @ss19732004
-        </Link>
-
-        <FlipWords
-          className="text-gray-400 text-[14px] md:text-[15px] sm:-translate-x-2"
-          words={["Full Stack Developer", "Designer", "Engineer"]}
-        />
-
-        <div className="flex items-center gap-4 text-sm md:text-lg text-gray-400 mt-2 sm:mt-1">
-          <div className="flex items-center gap-1">
-            <CiStopwatch size={18} />
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] items-center gap-x-2 pb-1 sm:pb-2">
+        <div className="col-span-2 flex items-center gap-1">
+          <button
+            type="button"
+            data-type="glitch"
+            aria-label="Switch profile picture"
+            title="Switch profile picture"
+            onClick={switchPortrait}
+            className="-ml-2 flex size-8 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition hover:bg-white/5 hover:text-white active:scale-95"
+          >
+            <motion.span
+              initial={false}
+              animate={{ rotate: isFirst ? 0 : 180 }}
+              transition={transition}
+              aria-hidden="true"
+            >
+              <MdLoop size={18} />
+            </motion.span>
+          </button>
+          <a
+            href="https://x.com/SS19732004"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-neutral-300 underline-offset-4 hover:text-white hover:underline sm:text-sm"
+          >
+            @ss19732004
+          </a>
+          <div className="ml-auto flex items-center gap-1 text-neutral-400 max-[360px]:text-xs max-[360px]:[&>div]:text-xs">
+            <CiStopwatch size={17} aria-hidden="true" className="hidden min-[390px]:block" />
             <Time />
           </div>
-
-          <div className="flex items-center gap-1">
-            <MdLoop
-              data-type="glitch"
-              onClick={() => setIsFirst((prev) => !prev)}
-              className="cursor-pointer active:scale-110 transition-transform hover:text-gray-300"
-            />
-          </div>
+        </div>
+        <h1 className="col-span-2 self-end text-xl leading-tight font-bold min-[390px]:text-2xl sm:text-3xl">
+          Sravan Surya
+        </h1>
+        <div className="relative min-w-0 overflow-hidden text-xs leading-5 min-[390px]:text-sm sm:mt-1 sm:text-base">
+          <FlipWords
+            className="px-0 text-neutral-400"
+            words={["Full Stack Developer", "Designer", "Engineer"]}
+          />
+        </div>
+        <div className="justify-self-end self-end">
           <VisitorCount />
         </div>
       </div>

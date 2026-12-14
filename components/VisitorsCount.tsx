@@ -1,32 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { FaRegEye } from "react-icons/fa6";
 
+const cacheKey = "portfolio:visitorCount";
+const subscribe = () => () => {};
+const serverCount = () => null;
+
+function cachedCount() {
+  try {
+    const value = localStorage.getItem(cacheKey);
+    return value && /^\d+$/.test(value) ? Number(value) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Share the request across remounts so a first visit only increments once.
+let pending: Promise<number> | undefined;
+function refreshCount() {
+  if (pending) return pending;
+  let seen = false;
+  try {
+    seen = localStorage.getItem("visited") === "1";
+  } catch {}
+
+  pending = fetch("/api/visits", { method: seen ? "GET" : "POST" })
+    .then(async res => {
+      if (!res.ok) throw new Error("Visits request failed");
+      const { count } = await res.json();
+      if (!Number.isSafeInteger(count) || count < 0) throw new Error("Invalid count");
+      try {
+        localStorage.setItem("visited", "1");
+        localStorage.setItem(cacheKey, String(count));
+      } catch {}
+      return count as number;
+    })
+    .finally(() => { pending = undefined; });
+  return pending;
+}
+
 export default function VisitorCount() {
-  const [count, setCount] = useState<number | null>(null);
+  const cached = useSyncExternalStore(subscribe, cachedCount, serverCount);
+  const [live, setLive] = useState<number | null>(null);
+  const count = live ?? cached;
 
   useEffect(() => {
-    // Count each browser once; later visits only read the number.
-    let seen = false;
-    try {
-      seen = localStorage.getItem("visited") === "1";
-    } catch {}
-
-    fetch("/api/visits", { method: seen ? "GET" : "POST" })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("visits request failed"))))
-      .then((data) => {
-        // Ignore anything that isn't a number, so a bad response can never crash the page.
-        if (typeof data.count !== "number") return;
-        setCount(data.count);
-        try {
-          localStorage.setItem("visited", "1");
-        } catch {}
-      })
-      .catch(() => {});
+    refreshCount().then(setLive).catch(() => {});
   }, []);
-
-  if (count === null) return null;
 
   return (
     <p
@@ -34,7 +55,7 @@ export default function VisitorCount() {
       title="Total visitors"
     >
       <FaRegEye aria-hidden="true" className="size-3.5 shrink-0 sm:size-4" />
-      <span className="tabular-nums">{count.toLocaleString()}</span>
+      <span className="min-w-[3ch] text-right tabular-nums">{count?.toLocaleString() ?? "—"}</span>
       <span className="sr-only">visitors</span>
     </p>
   );

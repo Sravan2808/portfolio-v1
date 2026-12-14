@@ -13,14 +13,13 @@ import { SiGithub } from "react-icons/si";
 import { FaRegFilePdf } from "react-icons/fa6";
 import { openLink } from "@/components/openLink";
 import LastPlayed from "@/components/last_playlist";
-import BlurFadeIn from "@/components/BlurFadeIn";
 
 const AboutMe = () => {
   return (
-    <BlurFadeIn className="px-5 py-3 mt-5 rounded-lg">
+    <div className="px-5 py-3 mt-5 rounded-lg">
       <div data-nosnippet="">
         <p className="font-normal">
-          Hey, I'm Sravan Surya a{" "}
+          Hey, I&apos;m Sravan Surya a{" "}
           <span className="font-bold text-primary-foreground">
             full-stack developer
           </span>{" "}
@@ -32,7 +31,7 @@ const AboutMe = () => {
           <span className="text-primary-foreground font-bold">
             JavaScript,TypeScript, React, Next.js, Node.js, PostgreSQL and MongoDB
           </span>
-          , and I'm always open to learning new technologies and growing through
+          , and I&apos;m always open to learning new technologies and growing through
           new opportunities.
         </p>
       </div>
@@ -86,7 +85,7 @@ const AboutMe = () => {
         </Tooltip>
       </div>
       <LastPlayed />
-    </BlurFadeIn>
+    </div>
   );
 };
 

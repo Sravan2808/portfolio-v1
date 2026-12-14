@@ -25,7 +25,8 @@ const ScrollToTop = ({ className, showAfter = 100 }: ScrollToTopProps) => {
   }, [showAfter]);
 
   const handleClick = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
   };
 
   return (
@@ -44,6 +45,7 @@ const ScrollToTop = ({ className, showAfter = 100 }: ScrollToTopProps) => {
         className,
       )}
       aria-label="Scroll to top"
+      tabIndex={isVisible ? 0 : -1}
       initial={false}
       animate={{
         opacity: isVisible ? 1 : 0,

@@ -1,0 +1,62 @@
+.stage, .replay { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+
+  .disc {
+    display: grid;
+    place-items: center;
+    width: clamp(120px, 29vmin, 260px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f6e6a6;
+    animation: bloom 1650ms both;
+  }
+
+  /* A transparent center opens through both the disc and the backdrop. */
+  .stage {
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
+    mask-image: radial-gradient(circle, black 49.8%, transparent 50%), linear-gradient(black, black);
+    mask-size: 0 0, 100% 100%;
+    animation: reveal 930ms 720ms cubic-bezier(.42,0,.24,1) forwards,
+      finish 1650ms steps(1) forwards;
+  }
+
+  .replay {
+    display: block;
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 9998;
+    border: 1px solid #f6e6a666;
+    border-radius: 2rem;
+    padding: .6rem 1rem;
+    background: #0a0a0a;
+    color: #f6e6a6;
+    cursor: pointer;
+  }
+}
+
+@keyframes bloom {
+  from { transform: scale(0); animation-timing-function: cubic-bezier(.22,.65,.44,.9); }
+  44% { transform: scale(1); animation-timing-function: cubic-bezier(.35,.04,.3,1); }
+  to { transform: scale(2.5); }
+}
+@keyframes reveal {
+  to { mask-size: 220vmax 220vmax, 100% 100%; }
+}
+
+@keyframes finish {
+  to { visibility: hidden; }
+}
