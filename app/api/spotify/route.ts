@@ -2,33 +2,39 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const USERNAME = "Sravan2026";
-const BASE = `https://api.listenbrainz.org/1/user/${USERNAME}`;
+const base = "https://api.listenbrainz.org/1/user/Sravan2026";
 
-async function getFirstListen(path: string) {
-  const res = await fetch(`${BASE}/${path}`, { cache: "no-store" });
-  if (!res.ok) return null;
-  const data = await res.json();
-  return data?.payload?.listens?.[0] ?? null;
+async function firstListen(path: string) {
+  const response = await fetch(`${base}/${path}`, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(6000),
+  });
+  if (!response.ok) throw new Error("Music feed unavailable");
+  return (await response.json()).payload?.listens?.[0];
 }
 
 export async function GET() {
   try {
-    const nowPlaying = await getFirstListen("playing-now");
-    const listen = nowPlaying ?? (await getFirstListen("listens?count=1"));
-
+    const live = await firstListen("playing-now");
+    const listen = live ?? (await firstListen("listens?count=1"));
     const meta = listen?.track_metadata;
     if (!meta?.track_name) return NextResponse.json(null);
 
-    const title = meta.track_name.replace(/\s*\(.*?\)\s*/g, "").trim();
-    const artist = meta.artist_name;
-    const link =
-      meta.additional_info?.origin_url ??
-      `https://open.spotify.com/search/${encodeURIComponent(`${title} ${artist}`)}`;
-
-    return NextResponse.json({ title, artist, link, isPlaying: !!nowPlaying });
-  } catch (err) {
-    console.error("ListenBrainz error:", err);
-    return NextResponse.json(null);
+    const info = meta.additional_info;
+    const title = [meta.track_name, meta.artist_name].filter(Boolean).join(" · ");
+    const id = [info?.origin_url, info?.spotify_id]
+      .map(value => typeof value === "string" && value.match(
+        /^(?:https:\/\/open\.spotify\.com\/track\/|spotify:track:)?([A-Za-z0-9]{22})(?:[?#].*)?$/,
+      )?.[1])
+      .find(Boolean);
+    return NextResponse.json({
+      title,
+      link: id ? `https://open.spotify.com/track/${id}` :
+        `https://open.spotify.com/search/${encodeURIComponent([meta.track_name, meta.artist_name].filter(Boolean).join(" "))}`,
+      playing: Boolean(live),
+      time: listen.listened_at ? listen.listened_at * 1000 : Date.now(),
+    });
+  } catch {
+    return NextResponse.json(null, { status: 503 });
   }
 }
