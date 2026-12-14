@@ -1,79 +1,91 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
-interface Track {
-  title: string;
-  artist: string;
-  link: string;
-  isPlaying?: boolean;
-}
+type Track = { title: string; link: string; playing: boolean; time: number };
 
 export default function LastPlayed() {
-  const [track, setTrack] = useState<Track | null>(null);
-  const [loading, setLoading] = useState(true);
+  const bridge = useRef<HTMLAnchorElement>(null);
+  const [desktop, setDesktop] = useState<Track | null>(null);
+  const [feed, setFeed] = useState<Track | null>(null);
 
   useEffect(() => {
-    const load = () =>
-      fetch("/api/spotify", { cache: "no-store" })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data?.title && data?.artist && data?.link) {
-            setTrack(data);
-          }
-        })
-        .catch(() => null)
-        .finally(() => setLoading(false));
+    // EchoFlow 0.4 writes both text and href. Keep them separate from the
+    // displayed link so an idle extension cannot overwrite a live phone song.
+    const anchor = bridge.current!;
+    const label = anchor.querySelector("span")!;
+    label.dataset.echoflowPlayer = "";
+    let lastActive = 0;
+    let lastTitle = "";
+    const observer = new MutationObserver(() => {
+      const match = label.textContent?.match(/^(Now Playing|Last Played) — (.+)$/);
+      if (!match || !anchor.href.startsWith("https://open.spotify.com/")) {
+        setDesktop(null);
+        return;
+      }
+      const playing = match[1] === "Now Playing";
+      if (playing) {
+        lastActive = Date.now();
+        lastTitle = match[2];
+      }
+      setDesktop({ title: match[2], link: anchor.href, playing,
+        time: match[2] === lastTitle ? lastActive : 0 });
+    });
+    observer.observe(anchor, { childList: true, subtree: true, attributeFilter: ["href"] });
 
-    load();
-    const id = setInterval(load, 30000); // prathi 30 seconds ki refresh
-    return () => clearInterval(id);
+    const wide = window.matchMedia("(min-width: 1024px)");
+    let request: AbortController | undefined;
+    let timer: number | undefined;
+    async function refresh() {
+      window.clearTimeout(timer);
+      request?.abort();
+      if (!wide.matches || document.hidden) return;
+      const controller = new AbortController();
+      request = controller;
+      try {
+        const res = await fetch("/api/spotify", { cache: "no-store", signal: controller.signal });
+        const data = res.ok ? await res.json() : null;
+        if (!controller.signal.aborted) setFeed(data);
+      } catch {
+        if (!controller.signal.aborted) setFeed(null);
+      } finally {
+        if (!controller.signal.aborted) timer = window.setTimeout(refresh, 15000);
+      }
+    }
+    wide.addEventListener("change", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    refresh();
+    return () => {
+      observer.disconnect();
+      request?.abort();
+      window.clearTimeout(timer);
+      wide.removeEventListener("change", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, []);
 
-  if (loading) {
-    return (
-      <p className="text-sm text-muted-foreground mt-2">Loading music... 🎧</p>
-    );
-  }
-
-  if (!track) {
-    return (
-      <p className="text-sm text-muted-foreground mt-2">
-        Not playing anything right now 🎧
-      </p>
-    );
-  }
+  const track = desktop?.playing || !feed || (!feed.playing && desktop && desktop.time > feed.time)
+    ? desktop : feed;
 
   return (
-    <div className="flex items-center gap-3 mt-2">
-      <p className="flex min-w-0 flex-1 items-center gap-1.5 text-sm text-muted-foreground">
-        <Image
-          src="/spotify.svg"
-          alt="Spotify"
-          width={16}
-          height={16}
-          className="shrink-0"
-        />
-
-        <span className="shrink-0 font-medium text-secondary">
-          {track.isPlaying ? "Now playing" : "Last played"}
+    <>
+      <a hidden ref={bridge} aria-hidden="true" tabIndex={-1}><span /></a>
+      <a
+        href={track?.link ?? "https://open.spotify.com/"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group mt-8 hidden w-fit max-w-full items-center gap-2 text-sm text-secondary lg:flex"
+      >
+        <Image src="/spotify.svg" alt="Spotify" width={16} height={16} className="shrink-0" />
+        <span
+          aria-live="polite"
+          className="peer relative min-w-0 truncate pb-0.5 empty:hidden after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
+        >{track && `${track.playing ? "Now Playing" : "Last Played"} — ${track.title}`}</span>
+        <span className="hidden peer-empty:inline">
+          No track available
         </span>
-
-        <span className="shrink-0"> — </span>
-
-        <Link
-          href={track.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative flex min-w-0 w-fit items-center gap-0.5 overflow-hidden text-secondary after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 pb-0.5"
-        >
-          <span className="shrink-0">{track.title}</span>
-          <span className="shrink-0"> · </span>
-          <span className="min-w-0 truncate">{track.artist}</span>
-        </Link>
-      </p>
-    </div>
+      </a>
+    </>
   );
 }

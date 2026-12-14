@@ -85,9 +85,7 @@ const AboutMe = () => {
           </TooltipContent>
         </Tooltip>
       </div>
-      <div className="mt-6 w-full sm:mt-8">
-        <LastPlayed />
-      </div>
+      <LastPlayed />
     </BlurFadeIn>
   );
 };
