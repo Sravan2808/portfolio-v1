@@ -42,7 +42,7 @@ export default function ViewProjects() {
                 Title={project.title}
                 Background={project.background}
                 PreviewImage={project.previewImage}
-                Content={project.description.slice(0, 120) + "..."}
+                Content={project.summary}
               />
             ))}
 
@@ -51,7 +51,7 @@ export default function ViewProjects() {
                 href="https://github.com/Sravan2808"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[340px] relative border border-stone-700/60 border-dashed rounded-lg p-[5px] cursor-pointer max-w-full flex items-center justify-center group overflow-hidden bg-stone-900/20 hover:bg-stone-800/80 transition-all duration-500 ease-out"
+                className="w-full min-h-[340px] lg:min-h-[290px] relative border border-stone-700/60 border-dashed rounded-lg p-[5px] cursor-pointer max-w-full flex items-center justify-center group overflow-hidden bg-stone-900/20 hover:bg-stone-800/80 transition-all duration-500 ease-out"
               >
                 {/* Default State */}
                 <div className="flex flex-col items-center justify-center transition-all duration-500 group-hover:scale-95 group-hover:opacity-0 absolute inset-0">

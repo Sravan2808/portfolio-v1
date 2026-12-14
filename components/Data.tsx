@@ -222,6 +222,7 @@ export const projects = [
   {
     slug: "BattleAiArena",
     title: "Battle AI Arena",
+    summary: "An AI arena project in development. More details will follow.",
     background: imageUrl("/images/purple.jpeg"),
     previewImage: imageUrl("/images/Coming Soon.jpeg"), // no preview image yet
     demoVideo: null, // no demo video yet
@@ -256,6 +257,7 @@ export const projects = [
   {
     slug: "s2chat",
     title: "S2Chat",
+    summary: "Chat with AI in real time, transcribe audio, and search the web in one conversation.",
     background: imageUrl("/images/GreenComic.jpeg"),
     previewImage: imageUrl("/images/S2Chat.png"),
     demoVideo: `${videoBase}/v1797173598/S2Chat.mp4`,
@@ -326,6 +328,7 @@ Designed a highly interactive and responsive user interface using modern UI comp
   {
     slug: "leetlab",
     title: "LeetLab",
+    summary: "Practice coding problems, run your solutions against custom test cases, and track your progress.",
     background: imageUrl("/images/ComicYellow.jpeg"),
     previewImage: imageUrl("/images/LeetLab.png"),
     demoVideo: null, // no demo video yet
@@ -381,6 +384,7 @@ An admin-only problem management system was developed using Prisma, allowing eff
   {
     slug: "devmatch",
     title: "DevMatch",
+    summary: "Find developers to collaborate with, browse their profiles, and send connection requests.",
     background: imageUrl("/images/Blue.jpeg"),
     previewImage: imageUrl("/images/devMatch.png"),
     demoVideo: null, // no demo video yet
@@ -440,6 +444,7 @@ The application was successfully deployed on AWS EC2, configured with Nginx for 
   {
     slug: "TodoApp",
     title: "TodoApp",
+    summary: "Keep track of tasks in a personal to-do list. Add, edit, or remove items as your plans change.",
     background: imageUrl("/images/Black.jpeg"),
     previewImage: imageUrl("/images/Todo.png"),
     demoVideo: `${videoBase}/v1797173547/Todo.mp4`,
@@ -490,6 +495,7 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "Drizzle_Url_Shortner",
     title: "Drizzle URL Shortener",
+    summary: "An API that turns long URLs into short links you can share, list, and delete.",
     background: imageUrl("/images/BrightBlue.jpeg"),
     previewImage: imageUrl("/images/url.png"),
     demoVideo: null, // no demo video yet
@@ -538,6 +544,7 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "Mojito-CockTails",
     title: "Mojito Cocktails",
+    summary: "Explore a cocktail bar’s menu, signature drinks, and photo gallery in one animated page.",
     background: imageUrl("/images/Darkgreen.jpeg"),
     previewImage: imageUrl("/images/MockTail.png"),
     demoVideo: `${videoBase}/v1797173564/Mojito.mp4`,
@@ -576,6 +583,7 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "obys-agency",
     title: "Obys Agency",
+    summary: "Browse a creative agency’s work through animated project galleries and a custom video player.",
     background: imageUrl("/images/Red.jpeg"),
     previewImage: imageUrl("/images/obys.png"),
     demoVideo: `${videoBase}/v1797173554/obys.mp4`,
@@ -624,6 +632,7 @@ Applied modular architecture with reusable components, custom hooks, and clean s
   {
     slug: "Productivity_DashBoard",
     title: "Productivity DashBoard",
+    summary: "Plan your day by the hour, set goals, and use a Pomodoro timer to balance focus and breaks.",
     background: imageUrl("/images/orange.jpeg"),
     previewImage: imageUrl("/images/Productive.png"),
     demoVideo: `${videoBase}/v1797174023/Productivity.mp4`,
