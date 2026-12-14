@@ -75,7 +75,9 @@ function Banner({ className = "" }: { className?: string }) {
   // All motion uses the Web Animations API, so no extra CSS or Tailwind config is needed.
   useEffect(() => {
     if (!width || !stars.length || !petals.length) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const banner = rootRef.current;
+    if (!banner) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const anims: Animation[] = [];
     const opts = (ms: number, delayMs: number, easing = "linear"): KeyframeAnimationOptions => ({
@@ -122,7 +124,24 @@ function Banner({ className = "" }: { className?: string }) {
       );
     });
 
-    return () => anims.forEach((a) => a.cancel());
+    let visible = false;
+    const syncPlayback = () => {
+      const play = visible && !document.hidden && !reduced.matches;
+      anims.forEach(animation => play ? animation.play() : animation.pause());
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    observer.observe(banner);
+    reduced.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      anims.forEach(animation => animation.cancel());
+    };
   }, [stars, petals, width]);
 
   return (

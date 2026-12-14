@@ -1,0 +1,70 @@
+.intro[data-intro="circle"] > .curtain,
+.intro:not([data-intro="circle"]) > [data-variant="circle"] {
+  display: none;
+}
+
+.curtain {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtain {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+    --glide: 870ms;
+    --lead: 160ms;
+    --gap: 100ms;
+    animation: finish calc(var(--lead) + var(--gap) + var(--glide)) steps(1) forwards;
+  }
+
+  .curtain::before,
+  .curtain::after {
+    content: "";
+    position: absolute;
+    inset: 0 -22vh;
+    transform: skewX(-18deg);
+    background: linear-gradient(120deg, #102a64, #040a26);
+    border-left: 1.2vmin solid #f6e6a6;
+    box-shadow: -5px 0 24px #f6e6a64d;
+    animation: slide var(--glide) calc(var(--lead) + var(--gap)) cubic-bezier(.46,0,.24,1) forwards;
+  }
+
+  .curtain::after {
+    background:
+      linear-gradient(90deg, transparent 2%, #f6e6a6 2% 2.15%, transparent 2.15%),
+      radial-gradient(ellipse at 50% 0%, #102a64, transparent 65%),
+      linear-gradient(#040a26, #090a10 75%);
+    border-left: 3vmin solid #193b82;
+    animation-delay: var(--lead);
+  }
+
+  .curtain span {
+    position: relative;
+    z-index: 1;
+    font: 900 clamp(64px, 13vmin, 140px)/1 Arial, sans-serif;
+    letter-spacing: -.085em;
+    padding-right: .085em;
+    color: #f6e6a6;
+    text-shadow: 0 0 24px #f6e6a633;
+    animation: stamp 660ms cubic-bezier(.32,0,.25,1) forwards;
+  }
+}
+
+@keyframes stamp {
+  from { transform: skewX(-18deg) scale(.95); opacity: 0; }
+  36%, 56% { transform: skewX(-18deg); opacity: 1; }
+  to { transform: translateX(2vmin) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes slide {
+  to { transform: translateX(100%) skewX(-18deg); }
+}
+
+@keyframes finish {
+  to { visibility: hidden; }
+}

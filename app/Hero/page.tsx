@@ -1,13 +1,12 @@
 "use client";
 
 import ToggableHeroImage from "@/components/ToggableHeroImage";
-import BlurFadeIn from "@/components/BlurFadeIn";
 
 const Hero = () => {
   return (
-    <BlurFadeIn className="flex items-center px-5 py-3 gap-8 select-none mt-10">
+    <div className="mt-6 flex items-stretch gap-3 px-5 pt-4 pb-3 select-none sm:gap-4">
       <ToggableHeroImage />
-    </BlurFadeIn>
+    </div>
   );
 };
 

@@ -33,7 +33,7 @@ const Project = ({
       initial="initial"
       whileHover={isMobile ? undefined : "hover"}
       whileInView={isMobile ? "hover" : undefined}
-      viewport={{ amount: 0.5, once: false }}
+      viewport={{ amount: "some", margin: "0px 0px 48px 0px", once: true }}
     >
       {/* Top Image Section */}
       <div className="relative w-full h-[200px] overflow-hidden rounded-[14px]">
@@ -41,14 +41,14 @@ const Project = ({
 
         <motion.div
           variants={{ initial: { opacity: 0 }, hover: { opacity: 1 } }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.32, ease: "easeOut" }}
           className="absolute inset-0"
         >
           <Image
             src={Background}
             alt="Project Background"
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(max-width: 639px) 90vw, 300px"
             className="object-cover"
           />
         </motion.div>
@@ -62,22 +62,22 @@ const Project = ({
             },
             hover: { color: "var(--primary)", left: "50%", x: "-50%" },
           }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.32, ease: "easeOut" }}
           className="absolute top-[20px] text-sm font-bold whitespace-nowrap"
         >
           {Title}
         </motion.h2>
 
         <motion.div
-          variants={{ initial: { top: "70px" }, hover: { top: "80px" } }}
-          transition={{ duration: 0.5 }}
-          className="absolute left-1/2 -translate-x-1/2 w-[90%] h-[130px]"
+          variants={{ initial: { y: 0 }, hover: { y: 10 } }}
+          transition={{ duration: 0.32, ease: "easeOut" }}
+          className="absolute top-[70px] left-1/2 -translate-x-1/2 w-[90%] h-[130px]"
         >
           <Image
             src={PreviewImage}
             alt="Project Preview"
             fill
-            sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 30vw"
+            sizes="(max-width: 639px) 80vw, 270px"
             className="object-contain"
           />
         </motion.div>

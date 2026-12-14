@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { GitHubCalendar } from "react-github-calendar";
-import { Activity } from "react-github-calendar";
+import dynamic from "next/dynamic";
 
 const theme = {
   light: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
@@ -22,6 +20,11 @@ const CalendarSkeleton = () => (
       ))}
     </div>
   </div>
+);
+
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((module) => module.GitHubCalendar),
+  { ssr: false, loading: CalendarSkeleton },
 );
 
 const GitCalendar = () => {

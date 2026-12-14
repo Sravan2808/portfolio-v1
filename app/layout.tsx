@@ -1,3 +1,4 @@
+import PortfolioIntro from "./PortfolioIntro";
 import { imageUrl } from "@/lib/media";
 import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
@@ -80,6 +81,7 @@ export default function RootLayout({
       <body
         className={`${myFont.className} bg-foreground selection:bg-[#D4D4C8] selection:text-black text-[#EBEBEB] max-w-3xl min-h-dvh mx-auto overflow-x-hidden`}
       >
+        <PortfolioIntro />
         <GlobalSounds />
         <TooltipProvider>
           {children}
