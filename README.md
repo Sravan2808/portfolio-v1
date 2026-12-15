@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sravan Surya
 
-## Getting Started
+![Samurai landscape from the portfolio banner](public/home/samurai-light.png)
 
-First, run the development server:
+I’m a full-stack developer building web apps and exploring AI. This portfolio brings together my projects, technical writing, and what I’m learning along the way.
+
+[Live portfolio](https://www.sravansurya.in) · [Projects](https://www.sravansurya.in/view-projects) · [Blog](https://www.sravansurya.in/view-blogs)
+
+## Explore the portfolio
+
+- **Projects** — Filter by topic and open individual project pages for demos, source links, and the stack behind each build.
+- **Blog** — Read articles on web development, authentication, and embeddings.
+- **Personal dashboard** — Browse my GitHub contributions, check what I’ve been listening to, or find my social profiles and résumé.
+- **Design** — The layout adapts to desktop and mobile, with light and dark themes, dashed grid guides, and reduced-motion support.
+
+## Run locally
+
+Use Node.js 20.9 or later with npm. From the repository root, run:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site can run with no local credentials. If you want to enable the visitor counter, add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to `.env.local`. The music widget uses a public ListenBrainz feed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Build the production site |
+| `npm start` | Serve the production build |
 
-## Learn More
+## Behind the site
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with **Next.js, React, TypeScript, Tailwind CSS, and Motion**. The project and skills lists live in [components/Data.tsx](components/Data.tsx), article entries live in [lib/articles.ts](lib/articles.ts), and the theme and dashed guides are defined in [app/home.css](app/home.css).
