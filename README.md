@@ -1,50 +1,38 @@
-<h1 align="center">Sravan Surya</h1>
+# Sravan Surya
 
-<p align="center">
-  I build web apps and write about what I learn along the way.
-</p>
+![Samurai landscape from the portfolio banner](public/home/samurai-light.png)
 
-<p align="center">
-  <a href="https://www.sravansurya.in"><img src="public/home/samurai-light.png" width="728" alt="A samurai resting in a field of flowers at sunset"></a>
-</p>
+I’m a full-stack developer building web apps and exploring AI. This portfolio brings together my projects, technical writing, and what I’m learning along the way.
 
-<p align="center">
-  <a href="https://www.sravansurya.in"><strong>Visit portfolio</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://www.sravansurya.in/view-projects">Explore projects</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.sravansurya.in/view-blogs">Read the blog</a>
-</p>
+[Live portfolio](https://www.sravansurya.in) · [Projects](https://www.sravansurya.in/view-projects) · [Blog](https://www.sravansurya.in/view-blogs)
 
-## Selected work
+## Explore the portfolio
 
-**S2Chat** brings real-time AI chat, audio transcription, and web search into one conversation. [Explore S2Chat](https://www.sravansurya.in/ViewProject/s2chat)
+- **Projects** — Filter by topic and open individual project pages for demos, source links, and the stack behind each build.
+- **Blog** — Read articles on web development, authentication, and embeddings.
+- **Personal dashboard** — Browse my GitHub contributions, check what I’ve been listening to, or find my social profiles and résumé.
+- **Design** — The layout adapts to desktop and mobile, with light and dark themes, dashed grid guides, and reduced-motion support.
 
-**LeetLab** is a place to practice coding problems, run solutions against custom test cases, and track progress. [Explore LeetLab](https://www.sravansurya.in/ViewProject/leetlab)
+## Run locally
 
-**DevMatch** helps developers find collaborators, browse profiles, and send connection requests. [Explore DevMatch](https://www.sravansurya.in/ViewProject/devmatch)
-
-## From the blog
-
-- [From token IDs to cosine similarity](https://www.sravansurya.in/blog/embeddings-part-1) explores how text becomes vectors that can be compared.
-- [JWT logout with Redis](https://www.sravansurya.in/blog/jwt-logout-redis) walks through invalidating tokens with a Redis blocklist.
-
----
-
-<details>
-<summary><strong>Run the portfolio locally</strong></summary>
-
-Built with Next.js, React, TypeScript, Tailwind CSS, and Motion. The site includes light and dark themes, a responsive dashed grid, a GitHub contribution calendar, and a music widget powered by ListenBrainz.
-
-Use Node.js 20.9 or later. From the repository root, run:
+Use Node.js 20.9 or later with npm. From the repository root, run:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Run `npm run lint` to lint the code or `npm run build` to create a production build.
+Open [localhost:3000](http://localhost:3000).
 
-The visitor counter is optional. To enable it, add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to `.env.local`.
+The site can run with no local credentials. If you want to enable the visitor counter, add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to `.env.local`. The music widget uses a public ListenBrainz feed.
 
-</details>
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Build the production site |
+| `npm start` | Serve the production build |
+
+## Behind the site
+
+Built with **Next.js, React, TypeScript, Tailwind CSS, and Motion**. The project and skills lists live in [components/Data.tsx](components/Data.tsx), article entries live in [lib/articles.ts](lib/articles.ts), and the theme and dashed guides are defined in [app/home.css](app/home.css).
