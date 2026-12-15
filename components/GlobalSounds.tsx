@@ -7,7 +7,7 @@ export function GlobalSounds() {
     // Preload audio objects with URL-encoded spaces
     const clickSound = new Audio("/audio/mixkit-plastic-bubble-click-1124.wav");
     const whooshSound = new Audio("/audio/Whoosh%202.mp3");
-    const glitchSound = new Audio("/audio/Fast%20Glitch%201.mp3");
+    const glitchSound = new Audio("/audio/small-electric-glitch.wav");
 
     // Setting volume explicitly if needed, optional
     clickSound.volume = 0.15;

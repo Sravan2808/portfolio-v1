@@ -1,6 +1,6 @@
 import { blogImage } from "@/lib/media";
 import Link from "next/link";
-import Image from "next/image";
+import BlogImage from "@/components/BlogImage";
 export const intro = (
   <>
     <p>
@@ -230,7 +230,7 @@ export const sections = [
           </table>
         </div>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("embeddings-part-1", "gemini-svg_(1).svg")}
             alt="Word clusters plotted on a two-dimensional map"
             width={680}
@@ -276,7 +276,7 @@ export const sections = [
           dimensions, the representation becomes richer.
         </p>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("embeddings-part-1", "Embedding.png")}
             alt="Embedding dimensions"
             width={680}
@@ -376,7 +376,7 @@ export const sections = [
           </table>
         </div>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("embeddings-part-1", "cosine.png")}
             alt="Cosine similarity at different angles"
             width={680}

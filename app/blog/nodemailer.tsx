@@ -1,5 +1,5 @@
 import { blogImage } from "@/lib/media";
-import Image from "next/image";
+import BlogImage from "@/components/BlogImage";
 export const intro = (
   <>
     <p>
@@ -258,7 +258,7 @@ export const sections = [
           </code>
         </pre>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("nodemailer", "1.png")}
             alt="Email function call"
             width={1024}
@@ -283,7 +283,7 @@ export const sections = [
           your console indicating that the email was sent successfully.
         </p>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("nodemailer", "2.png")}
             alt="Postman request and success response"
             width={1024}
@@ -293,7 +293,7 @@ export const sections = [
           <figcaption>Tested in Postman</figcaption>
         </figure>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("nodemailer", "3.png")}
             alt="Postman email test"
             width={1024}
@@ -303,7 +303,7 @@ export const sections = [
           <figcaption>Successful Message</figcaption>
         </figure>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("nodemailer", "4.png")}
             alt="Delivered test email in Gmail"
             width={785}

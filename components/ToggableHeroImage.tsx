@@ -1,9 +1,9 @@
 "use client";
 
 import { imageUrl } from "@/lib/media";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   MorphingDialog,
   MorphingDialogTrigger,
@@ -23,8 +23,50 @@ import MascotOverlay from "@/components/MascotOverlay";
 const thumbnail = (url: string) =>
   url.replace("/upload/", "/upload/f_auto,q_auto,w_336,c_limit/");
 
+const size = 336;
+
+async function loadPortrait(base: string, overlay: string) {
+  const layer = async (url: string) => {
+    const image = new Image();
+    image.src = thumbnail(url);
+    await image.decode();
+    return image;
+  };
+  const [photo, detail] = await Promise.all([layer(base), layer(overlay).catch(() => null)]);
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx?.drawImage(photo, 0, 0, size, size);
+  if (detail) ctx?.drawImage(detail, 0, 0, size, size);
+  return canvas;
+}
+
+function drawGlitch(ctx: CanvasRenderingContext2D, from: HTMLCanvasElement, to: HTMLCanvasElement, t: number) {
+  const beat = Math.floor(t * 12);
+  const strength = Math.sin(Math.PI * t) ** 1.6;
+  // Wrap each horizontal strip at the edge so the portrait stays filled.
+  for (let y = 0, n = 0; y < size; n++) {
+    const height = Math.min(size - y, 5 + (n * 17) % 29);
+    const seed = Math.sin(n * 13 + beat * 1.3);
+    const x = Math.round(strength * seed * (n % 4 ? 44 : 98));
+    const source = t > 0.44 + 0.16 * Math.sin(n * 74) ? to : from;
+    ctx.drawImage(source, 0, y, size, height, x, y, size, height);
+    if (x) ctx.drawImage(source, 0, y, size, height, x > 0 ? x - size : x + size, y, size, height);
+    if (Math.abs(seed) > 0.8) {
+      ctx.fillStyle = "rgba(125,221,255," + strength * 0.23 + ")";
+      ctx.fillRect(0, y, size, 2);
+    }
+    y += height;
+  }
+}
+
 const ToggableHeroImage = () => {
   const [isFirst, setIsFirst] = useState<boolean>(true);
+
+  const glitch = useRef<HTMLCanvasElement>(null);
+  const frame = useRef(0);
+  const switching = useRef(false);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   const reduced = useReducedMotion();
   const transition = {
@@ -42,20 +84,39 @@ const ToggableHeroImage = () => {
   preload(preview, { as: "image", fetchPriority: "high" });
 
   async function switchPortrait() {
+    if (switching.current) return;
+    switching.current = true;
     const next = isFirst ? "hero1" : "hero2";
     const base = imageUrl(`/images/${next}-base.jpg`);
     const overlay = imageUrl(isFirst ? "/images/hero1-lighter.png" : "/images/hero2-shine.png");
-    // Keep the previous portrait visible until the replacement is ready.
-    const decode = (url: string) => {
-      const image = new Image();
-      image.src = thumbnail(url);
-      return image.decode();
-    };
     try {
-      await Promise.all([decode(base), decode(overlay).catch(() => {})]);
+      const [from, to] = await Promise.all([
+        reduced ? null : loadPortrait(currentImage, currentOverlay).catch(() => null),
+        loadPortrait(base, overlay),
+      ]);
+      const canvas = glitch.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (ctx && from && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const start = performance.now();
+        const render = (now: number) => {
+          const t = (now - start) / 390;
+          if (t >= 1) {
+            canvas.hidden = true;
+            return;
+          }
+          drawGlitch(ctx, from, to, t);
+          frame.current = requestAnimationFrame(render);
+        };
+        cancelAnimationFrame(frame.current);
+        canvas.hidden = false;
+        render(start);
+      }
       setIsFirst(!isFirst);
     } catch {
       // Keep the current portrait on a failed download.
+    } finally {
+      switching.current = false;
     }
   }
 
@@ -64,26 +125,21 @@ const ToggableHeroImage = () => {
       <MorphingDialog>
         <div className="flex shrink-0 self-start items-center justify-center rounded-2xl border border-white/20 p-1">
           <MorphingDialogTrigger className="relative flex size-20 cursor-pointer overflow-hidden rounded-xl min-[390px]:size-24 sm:size-28">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={currentImage}
-                initial={{ opacity: 0, scale: 1.035 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.985 }}
-                transition={transition}
-                className="absolute inset-0"
-              >
-                <div className="relative h-full w-full">
-                  <MorphingDialogImage
-                    key={`trigger-${currentImage}`}
-                    className="block h-full w-full rounded-xl object-cover"
-                    src={preview}
-                    alt="Hero"
-                  />
-                  <MascotOverlay src={thumbnail(currentOverlay)} />
-                </div>
-              </motion.div>
-            </AnimatePresence>
+            <MorphingDialogImage
+              key={`trigger-${currentImage}`}
+              className="block h-full w-full rounded-xl object-cover"
+              src={preview}
+              alt="Hero"
+            />
+            <MascotOverlay src={thumbnail(currentOverlay)} />
+            <canvas
+              hidden
+              aria-hidden="true"
+              ref={glitch}
+              width={size}
+              height={size}
+              className="pointer-events-none absolute inset-0 size-full motion-reduce:hidden"
+            />
           </MorphingDialogTrigger>
           <MorphingDialogContainer>
             <MorphingDialogContent className="relative aspect-square w-[min(300px,calc(100vw-2rem),calc(100dvh-2rem))] overflow-hidden rounded-3xl shadow-xl sm:w-[min(500px,calc(100vw-2rem),calc(100dvh-2rem))]">
@@ -105,7 +161,6 @@ const ToggableHeroImage = () => {
             type="button"
             data-type="glitch"
             aria-label="Switch profile picture"
-            title="Switch profile picture"
             onClick={switchPortrait}
             className="-ml-2 flex size-8 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition hover:bg-white/5 hover:text-white active:scale-95"
           >

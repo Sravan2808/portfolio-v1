@@ -77,7 +77,7 @@ export default function LastPlayed() {
         <Image src="/spotify.svg" alt="Spotify" width={16} height={16} className="shrink-0" />
         <span
           aria-live="polite"
-          className="peer relative min-w-0 break-words pb-0.5 empty:hidden lg:truncate after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
+          className="peer relative min-w-0 truncate pb-0.5 empty:hidden after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
         >{track && `${track.playing ? "Now Playing" : "Last Played"} — ${track.title}`}</span>
         <span className="hidden peer-empty:inline">
           No track available

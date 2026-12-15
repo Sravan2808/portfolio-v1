@@ -1,5 +1,5 @@
 import { blogImage } from "@/lib/media";
-import Image from "next/image";
+import BlogImage from "@/components/BlogImage";
 export const intro = (
   <>
     <p>
@@ -43,7 +43,7 @@ export const sections = [
     body: (
       <>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "1.png")}
             alt="Authentication middleware architecture"
             width={1024}
@@ -52,7 +52,7 @@ export const sections = [
           />
         </figure>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "2.png")}
             alt="Latency and response time"
             width={1024}
@@ -163,7 +163,7 @@ export const sections = [
     body: (
       <>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "3.png")}
             alt="JWT revocation flow with Redis"
             width={768}
@@ -172,7 +172,7 @@ export const sections = [
           />
         </figure>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "4.png")}
             alt="JWT access and revocation stages"
             width={1024}
@@ -229,7 +229,7 @@ export const sections = [
     body: (
       <>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "5.png")}
             alt="Authenticated request before logout"
             width={1024}
@@ -238,7 +238,7 @@ export const sections = [
           />
         </figure>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "3.png")}
             alt="JWT revocation flow with Redis"
             width={768}
@@ -247,7 +247,7 @@ export const sections = [
           />
         </figure>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "7.png")}
             alt="Logout request"
             width={1024}
@@ -276,7 +276,7 @@ export const sections = [
     body: (
       <>
         <figure>
-          <Image
+          <BlogImage
             src={blogImage("jwt-logout-redis", "8.png")}
             alt="Middleware before and after adding Redis"
             width={746}

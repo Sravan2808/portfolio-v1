@@ -1,6 +1,6 @@
 import { siteUrl } from "@/lib/site";
 import { blogImage } from "@/lib/media";
-import Image from "next/image";
+import BlogImage from "@/components/BlogImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
@@ -103,33 +103,28 @@ export default async function Article({ params }: Props) {
       </Link>
       <header className="my-7">
         {isEmbeddingCover ? (
-          <picture>
-            <source
-              media="(max-width: 540px)"
-              srcSet={blogImage(slug, "mobile.png")}
-            />
-            <Image
-              src={blogImage(slug)}
-              alt=""
-              width={1600}
-              height={900}
-              className="h-auto w-full"
-              loading="eager"
-              unoptimized
-            />
-          </picture>
+          <BlogImage
+            mobileSrc={blogImage(slug, "mobile.png")}
+            src={blogImage(slug)}
+            alt={title}
+            width={1600}
+            height={900}
+            className="h-auto w-full"
+            loading="eager"
+            unoptimized
+          />
         ) : (
           <div className="relative rounded-xl border border-gray-600 p-1">
-            <Image
+            <BlogImage
               src={blogImage(slug)}
-              alt=""
+              alt={title}
               width={1024}
               height={683}
               className="w-full rounded-lg"
               preload
               unoptimized
             />
-            <span className="absolute bottom-3 left-3 rounded-md border border-white/20 bg-foreground/90 px-3 py-1 text-sm font-bold tracking-wide text-[#d1ccc2]">
+            <span className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-white/20 bg-foreground/90 px-3 py-1 text-sm font-bold tracking-wide text-[#d1ccc2]">
               @SS28
             </span>
           </div>
