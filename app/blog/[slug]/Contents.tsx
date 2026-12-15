@@ -47,13 +47,13 @@ export default function Contents({
   return (
     <nav
       aria-label="Table of contents"
-      className="sticky top-0 z-20 bg-foreground py-3 text-sm xl:top-8 xl:h-0 xl:py-0"
+      className="sticky top-0 z-20 bg-(--page) py-3 text-sm xl:top-8 xl:h-0 xl:py-0"
     >
-      <label className="flex items-center gap-3 border-b border-stone-800 pb-3 xl:hidden">
+      <label className="flex items-center gap-3 border-b border-stone-800 daylight:border-(--edge) pb-3 xl:hidden">
         <List size={18} className="shrink-0" />
         <select
           aria-label="Table of contents"
-          className="min-w-0 flex-1 truncate bg-foreground"
+          className="min-w-0 flex-1 truncate bg-(--page)"
           value={active}
           onChange={(event) => {
             window.location.hash = event.target.value;
@@ -76,7 +76,7 @@ export default function Contents({
             key={id}
             href={`#${id}`}
             aria-current={active === id ? "location" : undefined}
-            className="block border-l border-stone-700 py-1.5 pl-3 text-stone-400 hover:text-white aria-[current]:border-[#d1ccc2] aria-[current]:text-white"
+            className="block border-l border-stone-700 py-1.5 pl-3 text-stone-400 hover:text-white aria-[current]:border-[#d1ccc2] aria-[current]:text-white daylight:border-(--edge) daylight:text-(--light-gray) daylight:hover:text-(--ink) daylight:aria-[current]:border-(--handle) daylight:aria-[current]:text-(--handle)"
           >
             {title}
           </a>

@@ -1,31 +1,32 @@
 "use client";
+import Link from "next/link";
 import ArrowIcon from "@/components/ArrowIcon";
-import { newestArticles } from "@/lib/articles";
 import Blog from "@/components/Blog";
-import { useRouter } from "next/navigation";
+import { newestArticles } from "@/lib/articles";
+
 import BlurFadeIn from "@/components/BlurFadeIn";
 
 const latestArticles = newestArticles.slice(0, 2);
 
 const Blogs = () => {
-  const router = useRouter();
   return (
-    <BlurFadeIn className="px-5 py-3 mt-3 mb-5 flex flex-col gap-2 rounded-lg">
-      <h1 className="font-bold text-2xl mb-3">Blogs</h1>
-      {latestArticles.map((article) => (
-        <Blog key={article.slug} {...article} />
-      ))}
-      <div className="border w-fit mx-auto mt-2 border-stone-700 rounded-lg flex p-px ">
-        <div className="text-center flex items-center justify-center">
-          <div
-            onClick={() => router.push("/view-blogs")}
-            className="w-fit flex items-start gap-1 border-2 px-3 py-1 bg-[#d1ccc2]/90 text-foreground border-gray-600 rounded-lg cursor-pointer hover:bg-[#d1ccc2] transition-all duration-300"
-          >
-            View All <ArrowIcon rotate={-33} color="var(--foreground)" />
+    <section className="home-section">
+      <BlurFadeIn>
+        <h2 className="mb-4 text-2xl font-bold">Blogs</h2>
+        {latestArticles.map((article) => (
+          <div key={article.slug} className="grid-row">
+            <Blog {...article} />
+          </div>
+        ))}
+        <div className="grid-row view-all-row">
+          <div className="view-all-frame">
+            <Link href="/view-blogs" className="view-all">
+              View All <ArrowIcon rotate={-33} color="currentColor" />
+            </Link>
           </div>
         </div>
-      </div>
-    </BlurFadeIn>
+      </BlurFadeIn>
+    </section>
   );
 };
 

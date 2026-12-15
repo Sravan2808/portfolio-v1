@@ -5,16 +5,19 @@ const Time = () => {
   const [time, setTime] = useState<Date | null>(null);
 
   useEffect(() => {
-    setTime(new Date());
+    const initial = window.setTimeout(() => setTime(new Date()), 0);
     const interval = setInterval(() => {
       setTime(new Date());
     }, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(interval);
+    };
   }, []);
 
   if (!time) {
-    return <div className="font-mono text-sm text-gray-400">Loading...</div>;
+    return <span className="font-mono text-xs text-[var(--clock)] sm:text-sm">--:--:--</span>;
   }
 
   const hours = time.getHours().toString().padStart(2, "0");
@@ -22,9 +25,9 @@ const Time = () => {
   const seconds = time.getSeconds().toString().padStart(2, "0");
 
   return (
-    <div className="font-mono text-sm text-gray-400">
+    <span className="font-mono text-xs text-[var(--clock)] sm:text-sm">
       {hours}:{minutes}:{seconds}
-    </div>
+    </span>
   );
 };
 

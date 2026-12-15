@@ -2,6 +2,7 @@
 
 import { imageUrl } from "@/lib/media";
 import Image from "next/image";
+import ThemeToggle from "@/components/ThemeToggle";
 import ArrowIcon from "@/components/ArrowIcon";
 import { Button } from "@/components/ui/button";
 import { useRouter, useParams } from "next/navigation";
@@ -29,45 +30,49 @@ const ViewProject = () => {
 
   return (
     <BlurFadeIn
-      className="px-4 sm:px-6 md:px-8 w-full max-w-5xl mx-auto pb-5"
+      className="portfolio page-frame"
       inView={false}
     >
-      <div className="mt-8 md:mt-14 flex flex-row items-center justify-start gap-3 md:gap-5 font-bold text-lg sm:text-xl md:text-2xl">
+      <div className="grid-row flex flex-row items-center justify-start gap-3 md:gap-5 font-bold text-lg sm:text-xl md:text-2xl">
         <Button
+          aria-label="Back"
           onClick={() => router.back()}
           variant={"ghost"}
           className={"cursor-pointer"}
         >
           <FaChevronLeft />
         </Button>
-        <h1>Project</h1>
+        <h1 className="mr-auto">Project</h1>
+        <ThemeToggle />
       </div>
 
-      <div className="mx-auto mt-6 md:mt-8 border border-gray-600 rounded-xl p-1 w-full max-w-4xl">
-        <div className="w-full h-full overflow-hidden rounded-lg border border-stone-700 bg-stone-900 shadow-xl relative">
-          {hasVideo && project.demoVideo ? (
-            <video
-              className="w-full h-auto object-cover"
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls
-              src={project.demoVideo}
-            />
-          ) : (
-            <Image
-              className="w-full h-auto object-cover"
-              src={imageUrl("/images/Chill Mario.gif")}
-              alt={`${project.title} Preview`}
-              width={1920}
-              height={1080}
-            />
-          )}
+      <div className="grid-row">
+        <div className="border border-gray-600 daylight:border-(--edge) rounded-xl p-1">
+          <div className="w-full h-full overflow-hidden rounded-lg border border-stone-700 bg-stone-900 daylight:border-(--edge) daylight:bg-white shadow-xl relative">
+            {hasVideo && project.demoVideo ? (
+              <video
+                className="w-full h-auto object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                src={project.demoVideo}
+              />
+            ) : (
+              <Image
+                className="w-full h-auto object-cover"
+                src={imageUrl("/images/Chill Mario.gif")}
+                alt={`${project.title} Preview`}
+                width={1920}
+                height={1080}
+              />
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="w-full flex sm:flex-row items-start sm:items-center justify-between mt-6 gap-4 sm:gap-2">
+      <div className="grid-row w-full flex sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-2">
         <div
           onClick={() => sendToBack(project.githubUrl)}
           className={`flex group items-center justify-center transition-all duration-300 gap-2 ${
@@ -104,14 +109,14 @@ const ViewProject = () => {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3">
+      <div className="grid-row flex flex-col gap-3">
         <h1 className="font-bold text-lg sm:text-xl">{project.title}</h1>
-        <p className="whitespace-pre-wrap text-sm sm:text-base text-gray-300">
+        <p className="whitespace-pre-wrap text-sm sm:text-base text-gray-300 daylight:text-(--ink)">
           {project.description}
         </p>
       </div>
 
-      <div className="mt-6 mb-20">
+      <div className="grid-row mb-20">
         <h1 className="font-bold text-lg mb-4">Stack used</h1>
         <div className="flex flex-wrap gap-2 sm:gap-3">
           {project.stack.map((skill, skillIndex) => (
@@ -119,7 +124,7 @@ const ViewProject = () => {
               key={skillIndex}
               variant="outline"
               onClick={() => sendToBack(skill.url)}
-              className="flex items-center text-gray-400 cursor-pointer border-gray-400/75 bg-transparent gap-2 text-xs sm:text-sm"
+              className="flex items-center text-gray-400 daylight:text-(--light-gray) cursor-pointer border-gray-400/75 bg-transparent gap-2 text-xs sm:text-sm"
             >
               {"icon" in skill && (
                 <span className="text-base sm:text-lg">{skill.icon}</span>

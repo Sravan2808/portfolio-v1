@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
-import samuraiImage from "../public/images/samurai.webp";
+import { memo, useEffect, useRef, useState } from "react";
 
 const r = (a: number, b: number) => a + Math.random() * (b - a);
 
@@ -16,16 +15,6 @@ const CLOUDS = [
   { y: 18, w: 120, sp: 80, dl: -45 },
   { y: 110, w: 150, sp: 110, dl: -95 },
 ];
-
-// Soft fade at the bottom and left/right edges.
-const MASK: CSSProperties = {
-  WebkitMaskImage:
-    "linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)",
-  WebkitMaskComposite: "source-in",
-  maskImage:
-    "linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)",
-  maskComposite: "intersect",
-};
 
 function Banner({ className = "" }: { className?: string }) {
   const rootRef = useRef<HTMLElement>(null);
@@ -148,14 +137,13 @@ function Banner({ className = "" }: { className?: string }) {
     <header
       ref={rootRef}
       aria-label="A samurai resting in a field of flowers"
-      className={`relative h-[clamp(140px,32vw,190px)] w-full overflow-hidden sm:h-[clamp(165px,24vw,190px)] ${className}`}
-      style={MASK}
+      className={`banner relative overflow-hidden ${className}`}
     >
       {/* sky */}
-      <div className="absolute inset-0 bg-[linear-gradient(#040a26,#102a64)]" />
+      <div className="night-sky absolute inset-0 bg-[linear-gradient(#040a26,#102a64)]" />
 
       {/* stars */}
-      <div ref={starsRef} className="absolute inset-0">
+      <div ref={starsRef} className="night-sky absolute inset-0">
         {stars.map((s, i) => (
           <i
             key={i}
@@ -166,7 +154,7 @@ function Banner({ className = "" }: { className?: string }) {
       </div>
 
       {/* clouds */}
-      <div ref={cloudsRef} className="absolute inset-0">
+      <div ref={cloudsRef} className="night-sky absolute inset-0 opacity-25">
         {CLOUDS.map((c, i) => (
           <i
             key={i}
@@ -180,13 +168,12 @@ function Banner({ className = "" }: { className?: string }) {
 
       {/* samurai + hill */}
       <Image
-        src={samuraiImage}
+        src="/home/samurai-dark.png"
         alt=""
         fill
-        priority
-        placeholder="blur"
-        sizes="(max-width: 640px) 100vw, 768px"
-        className="z-[2] object-cover object-[15%_82%] sm:object-[18%_82%]"
+        unoptimized
+        sizes="(max-width: 768px) 100vw, 728px"
+        className="night-sky z-[2] object-cover object-bottom sm:object-[50%_80%]"
       />
 
       {/* petals */}

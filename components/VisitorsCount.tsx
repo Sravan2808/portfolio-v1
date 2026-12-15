@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { FaRegEye } from "react-icons/fa6";
 
 const cacheKey = "portfolio:visitorCount";
 const subscribe = () => () => {};
@@ -51,10 +50,10 @@ export default function VisitorCount() {
 
   return (
     <p
-      className="flex items-center gap-1.5 text-xs text-neutral-400 sm:gap-2 sm:text-sm"
+      className="flex items-center gap-1.5 text-xs text-[var(--profile-muted)] sm:gap-2 sm:text-sm"
       title="Total visitors"
     >
-      <FaRegEye aria-hidden="true" className="size-3.5 shrink-0 sm:size-4" />
+      <span aria-hidden="true" className="home-icon eye" />
       <span className="min-w-[3ch] text-right tabular-nums">{count?.toLocaleString() ?? "—"}</span>
       <span className="sr-only">visitors</span>
     </p>
