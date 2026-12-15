@@ -6,20 +6,18 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import React from "react";
 import { IoMail } from "react-icons/io5";
-import { SiMinutemailer } from "react-icons/si";
-import { SiGithub } from "react-icons/si";
+import { SiGithub, SiMinutemailer } from "react-icons/si";
 import { FaRegFilePdf } from "react-icons/fa6";
 import { openLink } from "@/components/openLink";
 import LastPlayed from "@/components/last_playlist";
 
 const AboutMe = () => {
   return (
-    <div className="px-5 py-3 mt-5 rounded-lg">
-      <div data-nosnippet="">
+    <section className="intro-copy">
+      <div data-nosnippet="" className="space-y-2">
         <p className="font-normal">
-          Hey, I&apos;m Sravan Surya a{" "}
+          Hey, I&apos;m Sravan Surya, a{" "}
           <span className="font-bold text-primary-foreground">
             full-stack developer
           </span>{" "}
@@ -28,22 +26,22 @@ const AboutMe = () => {
         </p>
         <p className="font-normal">
           I mostly work with{" "}
-          <span className="text-primary-foreground font-bold">
-            JavaScript,TypeScript, React, Next.js, Node.js, PostgreSQL and MongoDB
+          <span className="font-bold text-primary-foreground">
+            JavaScript, TypeScript, React, Next.js, Node.js, PostgreSQL and MongoDB
           </span>
           , and I&apos;m always open to learning new technologies and growing through
           new opportunities.
         </p>
       </div>
 
-      <div className="mt-3 flex  flex-nowrap items-center justify-start gap-1 overflow-x-hidden pb-1 sm:flex-wrap sm:overflow-visible sm:gap-3">
+      <div className="contact-actions -mx-1 mt-3 flex items-center gap-1 overflow-x-auto px-1 py-1 sm:gap-3">
         <Button
           className="cursor-pointer shrink-0"
           onClick={() => openLink("https://x.com/SS19732004")}
         >
           <SiMinutemailer /> Twitter Dm
         </Button>
-        <div className="shrink-0 text-bold text-sm -rotate-45">OR</div>
+        <div className="shrink-0 text-sm -rotate-45">OR</div>
         <Button
           className="cursor-pointer shrink-0"
           onClick={() => openLink("mailto:vsravansurya@gmail.com")}
@@ -56,13 +54,14 @@ const AboutMe = () => {
           <TooltipTrigger asChild>
             <Button
               className="cursor-pointer shrink-0"
+              aria-label="GitHub"
               onClick={() => openLink("https://github.com/Sravan2808")}
             >
               <SiGithub className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <p className="size-1">GitHub</p>
+            <p>GitHub</p>
           </TooltipContent>
         </Tooltip>
 
@@ -70,6 +69,7 @@ const AboutMe = () => {
           <TooltipTrigger asChild>
             <Button
               className="cursor-pointer shrink-0"
+              aria-label="Resume (CV)"
               onClick={() =>
                 openLink(
                   "https://drive.google.com/file/d/1EpjmctEGsMRFgkhXBBoklI1nd_GLMN07/view?usp=sharing",
@@ -85,7 +85,7 @@ const AboutMe = () => {
         </Tooltip>
       </div>
       <LastPlayed />
-    </div>
+    </section>
   );
 };
 

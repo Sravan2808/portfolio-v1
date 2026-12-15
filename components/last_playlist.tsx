@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Headphones } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type Track = { title: string; link: string; playing: boolean; time: number };
@@ -82,7 +81,7 @@ export default function LastPlayed() {
           href={track.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group mt-6 flex w-fit max-w-full items-center gap-2 text-sm text-secondary sm:mt-8"
+          className="group mt-5 flex w-fit max-w-full items-center gap-2 text-sm text-[var(--song)]"
         >
           <Image src="/spotify.svg" alt="Spotify" width={16} height={16} className="shrink-0" />
           <span
@@ -93,12 +92,12 @@ export default function LastPlayed() {
           </span>
         </a>
       ) : (
-        <div role="status" className="mt-6 flex min-w-0 items-center gap-2 text-sm text-neutral-400 sm:mt-8">
+        <div role="status" className="mt-5 flex min-w-0 items-center gap-2 text-sm text-[var(--profile-muted)]">
           <span className="truncate pb-0.5">
             {result === "loading" ? "Checking playback…" :
               result === "error" ? "Music status unavailable" : "Not listening to music right now"}
           </span>
-          <Headphones size={16} aria-hidden="true" className={result === null ? "shrink-0" : "order-first shrink-0"} />
+          <span aria-hidden="true" className="home-icon headphones" />
         </div>
       )}
     </>

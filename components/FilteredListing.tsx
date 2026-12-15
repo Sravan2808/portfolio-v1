@@ -1,5 +1,6 @@
 "use client";
 
+import ThemeToggle from "./ThemeToggle";
 import { useState } from "react";
 import { FaChevronLeft } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
@@ -33,22 +34,23 @@ export default function FilteredListing<T>({
 
   return (
     <BlurFadeIn
-      className="px-4 sm:px-6 md:px-8 w-full max-w-5xl mx-auto pb-5"
+      className="portfolio page-frame"
       inView={false}
     >
-      <header className="mt-8 md:mt-14">
+      <header className="grid-row">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-100">
+          <h1 className="mr-auto text-2xl sm:text-3xl font-bold text-gray-100 daylight:text-(--ink)">
             {title}
           </h1>
           <Button
             aria-label="Back to home"
             onClick={() => router.push("/")}
             variant="ghost"
-            className="cursor-pointer gap-2 text-stone-400"
+            className="cursor-pointer gap-2 text-stone-400 daylight:text-(--light-gray)"
           >
             <FaChevronLeft /> Home
           </Button>
+          <ThemeToggle />
         </div>
         <p className="mt-1 text-base sm:text-lg text-(--light-gray)">
           {description}
@@ -58,7 +60,7 @@ export default function FilteredListing<T>({
       <div
         role="group"
         aria-label="Filter by topic"
-        className="mt-6 sm:mt-14 grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3"
+        className="grid-row topic-filters grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3"
       >
         {[["All", items.length] as const, ...visible].map(([name, count]) => (
           <button
@@ -92,7 +94,7 @@ export default function FilteredListing<T>({
           </button>
         )}
       </div>
-      {children(results)}
+      <div className="grid-row">{children(results)}</div>
     </BlurFadeIn>
   );
 }

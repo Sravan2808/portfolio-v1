@@ -10,8 +10,8 @@ import Banner from "@/components/Banner";
 
 export default function Home() {
   return (
-    <>
-      <Banner />
+    <main className="portfolio home">
+      <div className="banner-wrap"><Banner /></div>
       <Hero />
       <AboutMe />
       <Socialmedia />
@@ -19,6 +19,6 @@ export default function Home() {
       <Blogs />
       <Skills />
       <Footer />
-    </>
+    </main>
   );
 }

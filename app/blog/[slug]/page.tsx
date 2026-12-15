@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/site";
 import { blogImage } from "@/lib/media";
+import ThemeToggle from "@/components/ThemeToggle";
 import BlogImage from "@/components/BlogImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -87,21 +88,24 @@ export default async function Article({ params }: Props) {
   const previous = articles[index - 1],
     next = articles[index + 1];
   return (
-    <main className="px-5 pt-8 pb-28 sm:px-8 sm:pt-12">
+    <main className="portfolio page-frame article-frame pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Link
-        href="/view-blogs"
-        className="inline-flex items-center gap-2 text-stone-400 hover:text-white"
-      >
-        <ArrowLeft size={16} />
-        All blogs
-      </Link>
-      <header className="my-7">
+      <div className="grid-row flex items-center justify-between">
+        <Link
+          href="/view-blogs"
+          className="inline-flex items-center gap-2 text-stone-400 hover:text-white daylight:text-(--light-gray) daylight:hover:text-(--handle)"
+        >
+          <ArrowLeft size={16} />
+          All blogs
+        </Link>
+        <ThemeToggle />
+      </div>
+      <header className="grid-row">
         {isEmbeddingCover ? (
           <BlogImage
             mobileSrc={blogImage(slug, "mobile.png")}
@@ -114,7 +118,7 @@ export default async function Article({ params }: Props) {
             unoptimized
           />
         ) : (
-          <div className="relative rounded-xl border border-gray-600 p-1">
+          <div className="relative rounded-xl border border-gray-600 daylight:border-(--edge) p-1">
             <BlogImage
               src={blogImage(slug)}
               alt={title}
@@ -129,18 +133,18 @@ export default async function Article({ params }: Props) {
             </span>
           </div>
         )}
-        <h1 className="mt-7 text-3xl sm:text-4xl font-bold leading-tight text-gray-100">
+        <h1 className="mt-7 text-3xl sm:text-4xl font-bold leading-tight text-gray-100 daylight:text-(--ink)">
           {title}
         </h1>
-        <p className="mt-3 text-lg text-stone-300">{description}</p>
-        <div className="mt-4 flex items-center gap-2 text-sm text-stone-400">
+        <p className="mt-3 text-lg text-stone-300 daylight:text-(--light-gray)">{description}</p>
+        <div className="mt-4 flex items-center gap-2 text-sm text-stone-400 daylight:text-(--light-gray)">
           <Calendar size={15} />
           {publishedDate}
           <Clock className="ml-3" size={15} />
           {minutes} min read
         </div>
       </header>
-      <div className="relative border-t border-stone-800">
+      <div className="grid-row article-content">
         <Contents
           items={[
             { id: "introduction", title: "Introduction" },
@@ -159,7 +163,7 @@ export default async function Article({ params }: Props) {
       </div>
       <nav
         aria-label="Adjacent articles"
-        className="mt-12 border-t border-stone-700 pt-6"
+        className="grid-row mt-8"
       >
         {previous && (
           <Link
@@ -167,7 +171,7 @@ export default async function Article({ params }: Props) {
             href={`/blog/${previous.slug}`}
             className="block mb-5 hover:underline"
           >
-            <span className="mb-1 flex items-center gap-2 text-sm text-stone-400">
+            <span className="mb-1 flex items-center gap-2 text-sm text-stone-400 daylight:text-(--light-gray)">
               <ArrowLeft size={16} />
               Previous article
             </span>
@@ -180,7 +184,7 @@ export default async function Article({ params }: Props) {
             href={`/blog/${next.slug}`}
             className="block text-right hover:underline"
           >
-            <span className="mb-1 flex items-center justify-end gap-2 text-sm text-stone-400">
+            <span className="mb-1 flex items-center justify-end gap-2 text-sm text-stone-400 daylight:text-(--light-gray)">
               Next article
               <ArrowRight size={16} />
             </span>

@@ -12,9 +12,9 @@ import {
   MorphingDialogContent,
   MorphingDialogClose,
 } from "@/components/motion-primitives/morphing-dialog";
-import { MdLoop } from "react-icons/md";
+import ThemeToggle from "./ThemeToggle";
 import Time from "@/components/Time";
-import { CiStopwatch } from "react-icons/ci";
+
 import { FlipWords } from "@/components/ui/flip-words";
 import VisitorCount from "./VisitorsCount";
 import MascotOverlay from "@/components/MascotOverlay";
@@ -123,8 +123,8 @@ const ToggableHeroImage = () => {
   return (
     <>
       <MorphingDialog>
-        <div className="flex shrink-0 self-start items-center justify-center rounded-2xl border border-white/20 p-1">
-          <MorphingDialogTrigger className="relative flex size-20 cursor-pointer overflow-hidden rounded-xl min-[390px]:size-24 sm:size-28">
+        <div className="flex shrink-0 self-center items-center justify-center rounded-2xl border border-[var(--line)] p-[3px] sm:self-start">
+          <MorphingDialogTrigger className="relative flex size-20 cursor-pointer overflow-hidden rounded-[14px] min-[390px]:size-24 sm:size-28">
             <MorphingDialogImage
               key={`trigger-${currentImage}`}
               className="block h-full w-full rounded-xl object-cover"
@@ -155,14 +155,14 @@ const ToggableHeroImage = () => {
         </div>
       </MorphingDialog>
 
-      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr_auto] items-center gap-x-2 pb-1 sm:pb-2">
-        <div className="col-span-2 flex items-center gap-1">
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] grid-rows-[auto_auto_auto] items-center gap-x-1 gap-y-0.5 sm:grid-rows-[auto_1fr_auto] sm:gap-x-2">
+        <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-1">
           <button
             type="button"
             data-type="glitch"
             aria-label="Switch profile picture"
             onClick={switchPortrait}
-            className="-ml-2 flex size-8 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition hover:bg-white/5 hover:text-white active:scale-95"
+            className="-ml-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition hover:bg-white/5 hover:text-white active:scale-95"
           >
             <motion.span
               initial={false}
@@ -170,32 +170,34 @@ const ToggableHeroImage = () => {
               transition={transition}
               aria-hidden="true"
             >
-              <MdLoop size={18} />
+              <span className="home-icon swap" />
             </motion.span>
           </button>
           <a
             href="https://x.com/SS19732004"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-neutral-300 underline-offset-4 hover:text-white hover:underline sm:text-sm"
+            className="min-w-0 truncate text-xs text-[var(--handle)] underline-offset-4 hover:underline sm:text-sm"
           >
             @ss19732004
           </a>
-          <div className="ml-auto flex items-center gap-1 text-neutral-400 max-[360px]:text-xs max-[360px]:[&>div]:text-xs">
-            <CiStopwatch size={17} aria-hidden="true" className="hidden min-[390px]:block" />
-            <Time />
-          </div>
         </div>
-        <h1 className="col-span-2 self-end text-xl leading-tight font-bold min-[390px]:text-2xl sm:text-3xl">
+        <div className="col-start-3 row-start-2 justify-self-end sm:col-start-2 sm:row-start-1">
+          <Time />
+        </div>
+        <div className="col-start-3 row-start-1 justify-self-end">
+          <ThemeToggle />
+        </div>
+        <h1 className="col-span-2 col-start-1 row-start-2 min-w-0 text-xl leading-tight font-bold min-[390px]:text-2xl sm:col-span-full sm:text-3xl">
           Sravan Surya
         </h1>
-        <div className="relative min-w-0 overflow-hidden text-xs leading-5 min-[390px]:text-sm sm:mt-1 sm:text-base">
+        <div className="relative col-span-2 col-start-1 row-start-3 min-w-0 overflow-hidden text-xs leading-5 min-[390px]:text-sm sm:mt-1 sm:text-base">
           <FlipWords
-            className="px-0 text-neutral-400"
+            className="px-0 text-[var(--profile-muted)]"
             words={["Full Stack Developer", "Designer", "Engineer"]}
           />
         </div>
-        <div className="justify-self-end self-end">
+        <div className="col-start-3 row-start-3 justify-self-end">
           <VisitorCount />
         </div>
       </div>

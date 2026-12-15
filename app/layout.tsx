@@ -4,6 +4,8 @@ import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./home.css";
+import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 import { GlobalSounds } from "@/components/GlobalSounds";
 import AlternatingPet from "@/components/AlternatingPet";
@@ -78,18 +80,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${myFont.className} bg-foreground selection:bg-[#D4D4C8] selection:text-black text-[#EBEBEB] max-w-3xl min-h-dvh mx-auto overflow-x-hidden`}
       >
         <PortfolioIntro />
         <GlobalSounds />
-        <TooltipProvider>
-          {children}
-          <BottomBlur />
-          <AlternatingPet />
-          <ScrollToTop />
-        </TooltipProvider>
+        <ThemeProvider
+          attribute="data-theme"
+          defaultTheme="dark"
+          enableSystem={false}
+          enableColorScheme={false}
+          storageKey="portfolio:theme"
+        >
+          <TooltipProvider>
+            {children}
+            <BottomBlur />
+            <AlternatingPet />
+            <ScrollToTop />
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
