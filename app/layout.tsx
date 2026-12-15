@@ -8,6 +8,7 @@ import { TooltipProvider } from "@radix-ui/react-tooltip";
 import { GlobalSounds } from "@/components/GlobalSounds";
 import AlternatingPet from "@/components/AlternatingPet";
 import ScrollToTop from "@/components/ScrollToTop";
+import BottomBlur from "@/components/BottomBlur";
 
 const myFont = localFont({
   src: [
@@ -85,6 +86,7 @@ export default function RootLayout({
         <GlobalSounds />
         <TooltipProvider>
           {children}
+          <BottomBlur />
           <AlternatingPet />
           <ScrollToTop />
         </TooltipProvider>
