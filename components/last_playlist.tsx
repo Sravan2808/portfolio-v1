@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Headphones } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type Track = { title: string; link: string; playing: boolean; time: number };
@@ -8,7 +9,7 @@ type Track = { title: string; link: string; playing: boolean; time: number };
 export default function LastPlayed() {
   const bridge = useRef<HTMLAnchorElement>(null);
   const [desktop, setDesktop] = useState<Track | null>(null);
-  const [feed, setFeed] = useState<Track | null>(null);
+  const [result, setFeed] = useState<Track | null | "loading" | "error">("loading");
 
   useEffect(() => {
     // EchoFlow 0.4 writes both text and href. Keep them separate from the
@@ -44,10 +45,17 @@ export default function LastPlayed() {
       request = controller;
       try {
         const res = await fetch("/api/spotify", { cache: "no-store", signal: controller.signal });
-        const data = res.ok ? await res.json() : null;
+        if (!res.ok) throw new Error("Music feed unavailable");
+        const data = await res.json();
         if (!controller.signal.aborted) setFeed(data);
       } catch {
-        if (!controller.signal.aborted) setFeed(null);
+        // A failed poll cannot confirm that the previous song is still playing.
+        if (!controller.signal.aborted) {
+          setFeed(previous => {
+            if (!previous || typeof previous === "string") return "error";
+            return previous.playing ? { ...previous, playing: false } : previous;
+          });
+        }
       } finally {
         if (!controller.signal.aborted) timer = window.setTimeout(refresh, 15000);
       }
@@ -62,27 +70,37 @@ export default function LastPlayed() {
     };
   }, []);
 
+  const feed = typeof result === "string" ? null : result;
   const track = desktop?.playing || !feed || (!feed.playing && desktop && desktop.time > feed.time)
     ? desktop : feed;
 
   return (
     <>
       <a hidden ref={bridge} aria-hidden="true" tabIndex={-1}><span /></a>
-      <a
-        href={track?.link ?? "https://open.spotify.com/"}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group mt-6 flex w-fit max-w-full items-center gap-2 text-sm text-secondary sm:mt-8"
-      >
-        <Image src="/spotify.svg" alt="Spotify" width={16} height={16} className="shrink-0" />
-        <span
-          aria-live="polite"
-          className="peer relative min-w-0 truncate pb-0.5 empty:hidden after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
-        >{track && `${track.playing ? "Now Playing" : "Last Played"} — ${track.title}`}</span>
-        <span className="hidden peer-empty:inline">
-          No track available
-        </span>
-      </a>
+      {track ? (
+        <a
+          href={track.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-6 flex w-fit max-w-full items-center gap-2 text-sm text-secondary sm:mt-8"
+        >
+          <Image src="/spotify.svg" alt="Spotify" width={16} height={16} className="shrink-0" />
+          <span
+            aria-live="polite"
+            className="relative min-w-0 truncate pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-bottom-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
+          >
+            {track.playing ? "Now Playing" : "Last Played"} — {track.title}
+          </span>
+        </a>
+      ) : (
+        <div role="status" className="mt-6 flex min-w-0 items-center gap-2 text-sm text-neutral-400 sm:mt-8">
+          <span className="truncate pb-0.5">
+            {result === "loading" ? "Checking playback…" :
+              result === "error" ? "Music status unavailable" : "Not listening to music right now"}
+          </span>
+          <Headphones size={16} aria-hidden="true" className={result === null ? "shrink-0" : "order-first shrink-0"} />
+        </div>
+      )}
     </>
   );
 }
