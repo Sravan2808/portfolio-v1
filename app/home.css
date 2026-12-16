@@ -323,10 +323,10 @@ html[data-theme="dark"] body:has(.portfolio) {
   width: 100%;
   text-align: center;
   font-size: clamp(84px, 28vw, 240px);
-  font-weight: 400;
-  letter-spacing: -.05em;
+  font-weight: 700;
+  letter-spacing: -.025em;
   line-height: 1;
-  transform: translateY(12%);
+  transform: translateY(24%);
   opacity: .94;
 }
 [data-theme="dark"] .home-footer { background: linear-gradient(var(--page), #10175a66, #254f97); }
