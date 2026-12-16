@@ -109,6 +109,7 @@ export default async function Article({ params }: Props) {
         {isEmbeddingCover ? (
           <BlogImage
             mobileSrc={blogImage(slug, "mobile.png")}
+            trimFrame
             src={blogImage(slug)}
             alt={title}
             width={1600}
@@ -118,7 +119,7 @@ export default async function Article({ params }: Props) {
             unoptimized
           />
         ) : (
-          <div className="relative rounded-xl border border-gray-600 daylight:border-(--edge) p-1">
+          <div className="relative">
             <BlogImage
               src={blogImage(slug)}
               alt={title}
@@ -128,7 +129,7 @@ export default async function Article({ params }: Props) {
               preload
               unoptimized
             />
-            <span className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-white/20 bg-foreground/90 px-3 py-1 text-sm font-bold tracking-wide text-[#d1ccc2]">
+            <span className="pointer-events-none absolute bottom-3 left-3 text-sm font-bold tracking-wide text-white drop-shadow-sm">
               @SS28
             </span>
           </div>
@@ -151,11 +152,11 @@ export default async function Article({ params }: Props) {
             ...sections.map(({ id, title }) => ({ id, title })),
           ]}
         />
-        <article id="introduction" className={styles.body}>
+        <article id="introduction" tabIndex={-1} className={styles.body}>
           {intro}
           {sections.map(({ id, title, body }) => (
             <section key={id}>
-              <h2 id={id}>{title}</h2>
+              <h2 id={id} tabIndex={-1}>{title}</h2>
               {body}
             </section>
           ))}
