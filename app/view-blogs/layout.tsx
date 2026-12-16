@@ -1,9 +1,9 @@
-import { imageUrl } from "@/lib/media";
+import { portfolioShareImage } from "@/lib/site";
 const title = "Blog | Sravan Surya";
 const description =
   "Explore Sravan Surya’s articles on AI, embeddings, semantic search, Node.js, Redis and backend development.";
 const url = "/view-blogs";
-const images = [imageUrl("/images/og-image.png")];
+const images = [portfolioShareImage];
 
 export const metadata = {
   title: "Blog",
