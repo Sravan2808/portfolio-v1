@@ -1,6 +1,5 @@
 import PortfolioIntro from "./PortfolioIntro";
-import { imageUrl } from "@/lib/media";
-import { siteUrl } from "@/lib/site";
+import { portfolioShareImage, siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -64,13 +63,13 @@ export const metadata: Metadata = {
     title: portfolioTitle,
     description: portfolioDescription,
     url: "/",
-    images: [{ url: imageUrl("/images/og-image.png"), width: 1200, height: 630 }],
+    images: [portfolioShareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: portfolioTitle,
     description: portfolioDescription,
-    images: [imageUrl("/images/og-image.png")],
+    images: [portfolioShareImage],
   },
 };
 
