@@ -6,6 +6,14 @@ I’m a full-stack developer building web apps and exploring AI. This portfolio 
 
 [Live portfolio](https://www.sravansurya.in) · [Projects](https://www.sravansurya.in/view-projects) · [Blog](https://www.sravansurya.in/view-blogs)
 
+## Portfolio previews
+
+Desktop design previews exported from Figma. Select either image to see it at full size.
+
+| Light mode | Dark mode |
+| :---: | :---: |
+| [![Light-mode portfolio with the samurai banner, projects, and blog](docs/portfolio-previews/homepage-light.png)](docs/portfolio-previews/homepage-light.png) | [![Dark-mode portfolio with the night banner, projects, and blog](docs/portfolio-previews/homepage-dark.png)](docs/portfolio-previews/homepage-dark.png) |
+
 ## Explore the portfolio
 
 - **Projects** — Filter by topic and open individual project pages for demos, source links, and the stack behind each build.
