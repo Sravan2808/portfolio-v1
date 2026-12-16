@@ -1,4 +1,3 @@
-"use client";
 import AboutMe from "./AboutMe/page";
 import Blogs from "./Blogs/page";
 import Hero from "./Hero/page";

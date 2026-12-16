@@ -82,7 +82,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${myFont.className} bg-foreground selection:bg-[#D4D4C8] selection:text-black text-[#EBEBEB] max-w-3xl min-h-dvh mx-auto overflow-x-hidden`}
+        className={`${myFont.className} bg-foreground selection:bg-[#D4D4C8] selection:text-black daylight:selection:bg-[#d2e4f7] daylight:selection:text-[#101735] text-[#EBEBEB] max-w-3xl min-h-dvh mx-auto overflow-x-hidden`}
       >
         <PortfolioIntro />
         <GlobalSounds />
