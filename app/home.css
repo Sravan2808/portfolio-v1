@@ -204,12 +204,27 @@ html[data-theme="dark"] body:has(.portfolio) {
   color: var(--ink);
 }
 .home .activity {
-  min-height: 136px;
+  --foreground: var(--ink);
+  --muted-foreground: var(--light-gray);
+  --contribution-0: #eff2f6;
+  --contribution-1: #d2e4f7;
+  --contribution-2: #a2c6ea;
+  --contribution-3: #669bce;
+  --contribution-4: #32659b;
   background: var(--surface);
 }
-.activity > * { margin-inline: auto; }
-.activity .react-activity-calendar__scroll-container { scrollbar-width: none; }
-.activity .react-activity-calendar__scroll-container::-webkit-scrollbar { display: none; }
+[data-theme="dark"] .home .activity {
+  --contribution-0: #161b22;
+  --contribution-1: #0e4429;
+  --contribution-2: #006d32;
+  --contribution-3: #26a641;
+  --contribution-4: #39d353;
+}
+.activity [data-level="0"] { fill: var(--contribution-0); }
+.activity [data-level="1"] { fill: var(--contribution-1); }
+.activity [data-level="2"] { fill: var(--contribution-2); }
+.activity [data-level="3"] { fill: var(--contribution-3); }
+.activity [data-level="4"] { fill: var(--contribution-4); }
 
 @media (max-width: 374px) {
   .contact-actions > button {
