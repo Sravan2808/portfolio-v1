@@ -1,0 +1,10 @@
+/* The Embeddings cover files include a 14px dark frame around the rounded artwork. */
+.trimFrame {
+  clip-path: inset(1.65% 0.95% round 2.8% / 5%);
+}
+
+@media (max-width: 540px) {
+  .trimFrame {
+    clip-path: inset(1.55% 1.4% round 4.2% / 4.75%);
+  }
+}
