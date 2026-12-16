@@ -43,14 +43,13 @@
     animation-delay: var(--lead);
   }
 
-  .curtain span {
+  .monogram {
     position: relative;
     z-index: 1;
-    font: 900 clamp(64px, 13vmin, 140px)/1 Arial, sans-serif;
-    letter-spacing: -.085em;
-    padding-right: .085em;
-    color: #f6e6a6;
-    text-shadow: 0 0 24px #f6e6a633;
+    width: clamp(84px, 17vmin, 184px);
+    aspect-ratio: 3 / 2;
+    background: url("/home/ss-monogram.svg") center / contain no-repeat;
+    filter: drop-shadow(0 0 24px #f6e6a633);
     animation: stamp 1000ms cubic-bezier(.32,0,.25,1) forwards;
   }
 }
