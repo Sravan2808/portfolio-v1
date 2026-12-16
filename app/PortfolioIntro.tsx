@@ -31,7 +31,9 @@ export default function PortfolioIntro() {
   return (
     <div aria-hidden="true" className={styles.intro} suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: selectIntro }} />
-      <div className={styles.curtain} onAnimationEnd={finish}><span>SS</span></div>
+      <div className={styles.curtain} onAnimationEnd={finish}>
+        <span className={styles.monogram} />
+      </div>
       <div className={circle.stage} data-variant="circle" onAnimationEnd={finish}><div className={circle.disc} /></div>
     </div>
   );
