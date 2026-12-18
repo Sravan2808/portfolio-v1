@@ -1,4 +1,5 @@
 import BlogImage from "@/components/BlogImage";
+import { blogImage } from "@/lib/media";
 
 function Diagram({ name, width, height, caption }: {
   name: string;
@@ -9,7 +10,7 @@ function Diagram({ name, width, height, caption }: {
   return (
     <figure className="mx-auto" style={{ maxWidth: width }}>
       <BlogImage
-        src={`/blog/transactions-part-1/${name}.png`}
+        src={blogImage("transactions-part-1", `${name}.png`)}
         width={width}
         height={height}
         alt={caption}
