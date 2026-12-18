@@ -35,6 +35,15 @@ export const articles = [
     description:
       "How context changes a token’s meaning and how embeddings power semantic search and recommendations.",
   },
+  {
+    slug: "transactions-part-1",
+    title: "SQL Transactions Part 1 – ACID, COMMIT and ROLLBACK",
+    publishedDate: "December 18, 2026",
+    arr: ["SQL", "Database"],
+    minutes: 5,
+    description:
+      "Follow a ₹500 transfer in MySQL to see how transactions work, what ACID protects and when to commit or roll back.",
+  },
 ] as const;
 
 export const newestArticles = [...articles]

@@ -10,6 +10,7 @@ import * as nodemailer from "../nodemailer";
 import * as redis from "../jwt-logout-redis";
 import * as embeddings from "../embeddings-part-1";
 import * as embeddingsPart2 from "../embeddings-part-2";
+import * as transactionsPart1 from "../transactions-part-1";
 import Contents from "./Contents";
 import styles from "./article.module.css";
 
@@ -18,6 +19,7 @@ const posts = {
   "jwt-logout-redis": redis,
   "embeddings-part-1": embeddings,
   "embeddings-part-2": embeddingsPart2,
+  "transactions-part-1": transactionsPart1,
 };
 type Props = { params: Promise<{ slug: string }> };
 
@@ -84,6 +86,7 @@ export default async function Article({ params }: Props) {
     inLanguage: "en",
   };
   const isEmbeddingCover = slug.startsWith("embeddings-part-");
+  const hasMobileCover = isEmbeddingCover || slug === "transactions-part-1";
   const index = articles.indexOf(article);
   const previous = articles[index - 1],
     next = articles[index + 1];
@@ -106,10 +109,10 @@ export default async function Article({ params }: Props) {
         <ThemeToggle />
       </div>
       <header className="grid-row">
-        {isEmbeddingCover ? (
+        {hasMobileCover ? (
           <BlogImage
             mobileSrc={blogImage(slug, "mobile.png")}
-            trimFrame
+            trimFrame={isEmbeddingCover}
             src={blogImage(slug)}
             alt={title}
             width={1600}
