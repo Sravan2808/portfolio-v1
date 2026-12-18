@@ -8,12 +8,12 @@ const r = (a: number, b: number) => a + Math.random() * (b - a);
 type Star = { left: number; top: number; size: number; d: number; w: number };
 type Petal = { top: number; size: number; dur: number; delay: number; dy: number; sw: number };
 
-// y = top offset (px), w = width (px), sp = drift duration (s), dl = start offset (s)
+// Positions and widths follow the artwork. Phase staggers the clouds on first paint.
 const CLOUDS = [
-  { y: 30, w: 170, sp: 95, dl: -10 },
-  { y: 78, w: 230, sp: 130, dl: -70 },
-  { y: 18, w: 120, sp: 80, dl: -45 },
-  { y: 110, w: 150, sp: 110, dl: -95 },
+  { top: 22, width: 20, seconds: 94, phase: 0.45 },
+  { top: 37, width: 29, seconds: 112, phase: 0.75 },
+  { top: 13, width: 13, seconds: 73, phase: 0.86 },
+  { top: 31, width: 15, seconds: 86, phase: 0.09 },
 ];
 
 function Banner({ className = "" }: { className?: string }) {
@@ -89,8 +89,8 @@ function Banner({ className = "" }: { className?: string }) {
       const c = CLOUDS[i];
       anims.push(
         el.animate(
-          [{ transform: `translateX(${-c.w - 60}px)` }, { transform: `translateX(${width + 60}px)` }],
-          opts(c.sp * 1000, c.dl * 1000)
+          [{ transform: "translateX(-110%)" }, { transform: `translateX(${width + 10}px)` }],
+          opts(c.seconds * 1000, -c.phase * c.seconds * 1000)
         )
       );
     });
@@ -140,7 +140,7 @@ function Banner({ className = "" }: { className?: string }) {
       className={`banner relative overflow-hidden ${className}`}
     >
       {/* sky */}
-      <div className="night-sky absolute inset-0 bg-[linear-gradient(#040a26,#102a64)]" />
+      <div className="night-sky absolute inset-0 bg-[linear-gradient(#060d2c,#203e7e,#9a7bb2)]" />
 
       {/* stars */}
       <div ref={starsRef} className="night-sky absolute inset-0">
@@ -154,14 +154,14 @@ function Banner({ className = "" }: { className?: string }) {
       </div>
 
       {/* clouds */}
-      <div ref={cloudsRef} className="night-sky absolute inset-0 opacity-25">
+      <div ref={cloudsRef} className="banner-clouds absolute inset-0">
         {CLOUDS.map((c, i) => (
           <i
             key={i}
-            className="absolute left-0 rounded-full bg-[rgba(52,84,160,0.55)] blur-[5px]
-              before:absolute before:bottom-[30%] before:left-[14%] before:h-[180%] before:w-[42%] before:rounded-full before:bg-inherit
-              after:absolute after:bottom-[30%] after:left-[52%] after:h-[140%] after:w-[32%] after:rounded-full after:bg-inherit"
-            style={{ top: c.y, width: c.w, height: c.w * 0.2, transform: `translateX(${-c.w - 60}px)` }}
+            className="absolute left-0 aspect-[15/1] rounded-full bg-current blur-[2px]
+              before:absolute before:bottom-[25%] before:left-[19%] before:h-[155%] before:w-[63%] before:rounded-full before:bg-inherit
+              after:absolute after:bottom-[30%] after:left-[37%] after:h-[210%] after:w-[30%] after:rounded-full after:bg-inherit"
+            style={{ top: `${c.top}%`, width: `${c.width}%`, transform: "translateX(-110%)" }}
           />
         ))}
       </div>
@@ -181,7 +181,7 @@ function Banner({ className = "" }: { className?: string }) {
         {petals.map((p, i) => (
           <i
             key={i}
-            className="absolute -right-4 rounded-[100%_0_100%_0] bg-[#f6e6a6] opacity-90"
+            className="banner-petal absolute -right-4 rounded-[100%_0_100%_0] opacity-90"
             style={{ top: `${p.top}%`, width: p.size, height: p.size * 0.65 }}
           />
         ))}

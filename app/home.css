@@ -121,9 +121,26 @@ html[data-theme="dark"] body:has(.portfolio) {
   mask-composite: intersect;
 }
 
-.night-sky { display: none; }
-[data-theme="dark"] .banner { background: #040a26; }
-[data-theme="dark"] .night-sky { display: block; }
+.night-sky { opacity: 0; }
+[data-theme="dark"] .night-sky { opacity: 1; }
+.banner-clouds {
+  color: #fffef6;
+  opacity: .65;
+  /* Keep the clouds behind the silhouette in the flattened daylight artwork. */
+  mask-image: linear-gradient(to right, black, transparent 9% 32%, black 44%);
+}
+[data-theme="dark"] .banner-clouds { color: #98acff; opacity: .13; }
+.banner-petal { background-color: #b96338; }
+.banner-petal:nth-child(3n+2) { background-color: #dd8843; }
+.banner-petal:nth-child(3n) { background-color: #977425; }
+[data-theme="dark"] .banner-petal { background-color: #f7ce7e; }
+[data-theme="dark"] .banner-petal:nth-child(3n+2) { background-color: #beb3ff; }
+[data-theme="dark"] .banner-petal:nth-child(3n) { background-color: #fff2c8; }
+@media (prefers-reduced-motion: no-preference) {
+  .night-sky { transition: opacity 850ms ease-in-out; }
+  .banner-clouds { transition: opacity 850ms ease-in-out, color 850ms ease-in-out; }
+  .banner-petal { transition: background-color 850ms ease-in-out; }
+}
 
 .home-icon {
   display: inline-block;
