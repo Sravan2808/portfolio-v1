@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import type { LearningEntry } from "@/lib/learning";
 import JournalImage from "./JournalImage";
 import styles from "./LearningPrinter.module.css";
@@ -36,6 +36,21 @@ export default function LearningPrinter({ entries, initialIndex }: Props) {
     window.history.replaceState(null, "", "/learning?date=" + entries?.[next].date);
   }
 
+  function restart() {
+    const paper = roll.current;
+    if (!paper) return;
+    paper.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setIndex(0);
+    window.history.replaceState(null, "", "/learning");
+
+    // The feed animation only exists when motion is enabled.
+    for (const animation of paper.getAnimations()) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  }
+
   function trackPosition() {
     const paper = roll.current;
     if (!paper || total < 2) return;
@@ -49,7 +64,13 @@ export default function LearningPrinter({ entries, initialIndex }: Props) {
 
   return (
     <div className={styles.panel}>
-      <div className={styles.printer} aria-hidden />
+      <div className={styles.printer}>
+        {total > 0 && (
+          <button type="button" className={styles.restart} onClick={restart}>
+            <RotateCcw size={14} aria-hidden /> Restart
+          </button>
+        )}
+      </div>
       <div className={styles.slot}>
         <div ref={roll} className={styles.roll} onScroll={trackPosition}
           role="region" aria-label="Learning journal" tabIndex={0}>

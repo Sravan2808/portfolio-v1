@@ -1,6 +1,6 @@
 export const metadata = {
   alternates: { canonical: "/view-projects" },
-  title: "Projects - Sravansurya",
+  title: "Projects",
   description:
     "Check out my latest projects and contributions. Explore a variety of web development, programming, and technology initiatives.",
 };

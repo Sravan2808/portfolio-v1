@@ -32,6 +32,26 @@
   box-shadow: inset 0 1px 3px white, 0 10px 13px -4px #9d550abb, 0 3px 18px #f9bc4666;
 }
 
+.restart {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  color: #603912;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.restart:hover { color: #301900; }
+
 .printer::before {
   content: "";
   position: absolute;

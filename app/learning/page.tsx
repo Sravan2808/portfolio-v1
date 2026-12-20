@@ -19,7 +19,7 @@ export default async function LearningPage({ searchParams }: {
   const index = Math.max(0, entries?.findIndex(entry => entry.date === date) ?? 0);
 
   return (
-    <main className="portfolio page-frame">
+    <main className="portfolio page-frame learning-page">
       <header className="grid-row flex items-center justify-between">
         <Link href="/" className="page-back text-sm">
           <ChevronLeft size={16} /> Home
