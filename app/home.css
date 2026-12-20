@@ -196,6 +196,15 @@ html[data-theme="dark"] body:has(.portfolio) {
 }
 .journal-icon { color: var(--handle); }
 
+.learning-page::selection,
+.learning-page *::selection {
+  background-color: #ffd482;
+  color: #392a20;
+}
+
+.learning-page img { user-select: none; }
+.learning-page img::selection { background-color: transparent; }
+
 .swap { background-image: url("/home/swap-light.svg"); }
 .eye { background-image: url("/home/eye-light.svg"); }
 .bulb { width: 22px; background-image: url("/home/bulb-light.svg"); }

@@ -2,6 +2,8 @@ import { LinkPreview } from "@/components/ui/link-preview";
 import { socialLinks } from "@/components/Data";
 import GitCalendar from "@/components/GitCalendar";
 
+export const metadata = { title: "Social Media" };
+
 export default function SocialMedia() {
   return (
     <>

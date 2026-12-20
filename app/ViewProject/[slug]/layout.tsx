@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import type { Metadata } from "next";
+import { projects } from "@/components/Data";
 
 type Props = {
   children: React.ReactNode;
@@ -7,9 +8,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  
+  const project = projects.find((item) => item.slug === slug);
+
   return {
-    title: `${slug} - Sravansurya`,
+    title: project?.title ?? "Project not found",
     description: `Explore the details of my project ${slug}. Discover its features, technologies used, and more insights about this project.`,
   };
 }

@@ -37,10 +37,7 @@ const portfolioDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: portfolioTitle,
-    template: "%s | Sravan Surya",
-  },
+  title: portfolioTitle,
   description: portfolioDescription,
   applicationName: "Sravan Surya",
   authors: [{ name: "Sravan Surya", url: siteUrl }],
