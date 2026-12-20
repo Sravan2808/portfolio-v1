@@ -46,7 +46,7 @@ export default function FilteredListing<T>({
             aria-label="Back to home"
             onClick={() => router.push("/")}
             variant="ghost"
-            className="cursor-pointer gap-2 text-stone-400 daylight:text-(--light-gray)"
+            className="page-back"
           >
             <FaChevronLeft /> Home
           </Button>

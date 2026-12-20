@@ -66,6 +66,51 @@ html[data-theme="dark"] body:has(.portfolio) {
 
 .article-content { padding-top: 0; }
 
+.page-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 40px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  color: var(--handle);
+  --back-fill: var(--handle);
+  --back-text: white;
+}
+
+[data-theme="dark"] .page-back {
+  color: #ebebeb;
+  --back-fill: #ebebeb;
+  --back-text: black;
+}
+
+@media (hover: hover) {
+  .page-back:hover { background-color: var(--back-fill); color: var(--back-text); }
+}
+
+.page-back:is(:focus-visible, :active) {
+  background-color: var(--back-fill);
+  color: var(--back-text);
+}
+
+.page-back:active { translate: none; transition-duration: 0s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-back {
+    transition: scale 200ms ease-out, background-color 300ms, color 300ms;
+  }
+  .page-back:active { scale: .94; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-back { transition: none; }
+}
+
 
 [data-theme="dark"] .portfolio {
   --primary: #171717;
@@ -149,6 +194,8 @@ html[data-theme="dark"] body:has(.portfolio) {
   aspect-ratio: 1;
   background: center / contain no-repeat;
 }
+.journal-icon { color: var(--handle); }
+
 .swap { background-image: url("/home/swap-light.svg"); }
 .eye { background-image: url("/home/eye-light.svg"); }
 .bulb { width: 22px; background-image: url("/home/bulb-light.svg"); }
