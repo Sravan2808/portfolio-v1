@@ -77,7 +77,7 @@ function EntryForm({ date, current }: { date: string; current?: LearningEntry })
       {/^https?:\/\//i.test(preview) && URL.canParse(preview) && (
         <JournalImage key={preview} src={preview} alt={alt || topic || "Image preview"} />
       )}
-      <label>Private editor key (up to 20 characters)
+      <label>Private editor key
         <input className={input} type="password" autoComplete="current-password" required maxLength={20} name="key" />
       </label>
       {message && <p role="alert">{message}</p>}
