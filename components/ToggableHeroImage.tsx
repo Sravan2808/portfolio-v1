@@ -13,6 +13,8 @@ import {
   MorphingDialogClose,
 } from "@/components/motion-primitives/morphing-dialog";
 import ThemeToggle from "./ThemeToggle";
+import Link from "next/link";
+import { Printer } from "lucide-react";
 import Time from "@/components/Time";
 
 import { FlipWords } from "@/components/ui/flip-words";
@@ -124,7 +126,7 @@ const ToggableHeroImage = () => {
     <>
       <MorphingDialog>
         <div className="flex shrink-0 self-center items-center justify-center rounded-2xl border border-[var(--line)] p-[3px] sm:self-start">
-          <MorphingDialogTrigger className="relative flex size-20 cursor-pointer overflow-hidden rounded-[14px] min-[390px]:size-24 sm:size-28">
+          <MorphingDialogTrigger className="relative flex size-20 cursor-pointer overflow-hidden rounded-[14px] max-[350px]:size-16 min-[390px]:size-24 sm:size-28">
             <MorphingDialogImage
               key={`trigger-${currentImage}`}
               className="block h-full w-full rounded-xl object-cover"
@@ -156,7 +158,7 @@ const ToggableHeroImage = () => {
       </MorphingDialog>
 
       <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] grid-rows-[auto_auto_auto] items-center gap-x-1 gap-y-0.5 sm:grid-rows-[auto_1fr_auto] sm:gap-x-2">
-        <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-1">
+        <div className="col-span-2 col-start-1 row-start-1 flex min-w-0 items-center gap-1 sm:col-span-1">
           <button
             type="button"
             data-type="glitch"
@@ -185,10 +187,18 @@ const ToggableHeroImage = () => {
         <div className="col-start-3 row-start-2 justify-self-end sm:col-start-2 sm:row-start-1">
           <Time />
         </div>
-        <div className="col-start-3 row-start-1 justify-self-end">
+        <div className="col-start-3 row-start-1 flex items-center justify-self-end [&>button]:size-10">
+          <Link
+            href="/learning"
+            aria-label="Open daily learning journal"
+            title="What I’m learning"
+            className="journal-icon grid size-10 touch-manipulation place-items-center rounded-full motion-safe:transition motion-safe:active:scale-95"
+          >
+            <Printer size={19} strokeWidth={1.8} aria-hidden />
+          </Link>
           <ThemeToggle />
         </div>
-        <h1 className="col-span-2 col-start-1 row-start-2 min-w-0 text-xl leading-tight font-bold min-[390px]:text-2xl sm:col-span-full sm:text-3xl">
+        <h1 className="col-span-2 col-start-1 row-start-2 min-w-0 text-xl leading-tight font-bold max-[350px]:text-[17px] min-[390px]:text-2xl sm:col-span-full sm:text-3xl">
           Sravan Surya
         </h1>
         <div className="relative col-span-2 col-start-1 row-start-3 min-w-0 overflow-hidden text-xs leading-5 min-[390px]:text-sm sm:mt-1 sm:text-base">

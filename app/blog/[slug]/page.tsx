@@ -101,7 +101,7 @@ export default async function Article({ params }: Props) {
       <div className="grid-row flex items-center justify-between">
         <Link
           href="/view-blogs"
-          className="inline-flex items-center gap-2 text-stone-400 hover:text-white daylight:text-(--light-gray) daylight:hover:text-(--handle)"
+          className="page-back"
         >
           <ArrowLeft size={16} />
           All blogs

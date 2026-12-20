@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 import { articles } from "@/lib/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/view-blogs", "/view-projects"];
+  const paths = ["/", "/view-blogs", "/view-projects", "/learning"];
 
   const pages: MetadataRoute.Sitemap = paths.map((path) => ({
     url: `${siteUrl}${path}`,

@@ -38,7 +38,7 @@ const ViewProject = () => {
           aria-label="Back"
           onClick={() => router.back()}
           variant={"ghost"}
-          className={"cursor-pointer"}
+          className="page-back"
         >
           <FaChevronLeft />
         </Button>
