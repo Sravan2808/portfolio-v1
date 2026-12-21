@@ -5,7 +5,7 @@ import Image from "next/image";
 import ThemeToggle from "@/components/ThemeToggle";
 import ArrowIcon from "@/components/ArrowIcon";
 import { Button } from "@/components/ui/button";
-import { useRouter, useParams } from "next/navigation";
+import { notFound, useRouter, useParams } from "next/navigation";
 import React from "react";
 import { FaChevronLeft } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
@@ -20,7 +20,7 @@ const ViewProject = () => {
 
   const project = projects.find((p) => p.slug === slug);
 
-  if (!project) return <div>Project not found...</div>;
+  if (!project) notFound();
 
   const sendToBack = (url: string | undefined | null) => {
     if (url) window.open(url, "_blank");
