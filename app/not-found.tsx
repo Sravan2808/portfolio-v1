@@ -1,18 +1,28 @@
-"use client";
-
-import { imageUrl } from "@/lib/media";
-import React from "react";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { imageUrl } from "@/lib/media";
+import ThemeToggle from "@/components/ThemeToggle";
+import { navigationButton } from "@/components/navigationButton";
+import { cn } from "@/lib/utils";
 
-const NotFoundPage = () => {
-  const router = useRouter();
+export const metadata = {
+  title: "404 – Page not found",
+  alternates: { canonical: null },
+  robots: { index: false },
+};
+
+export default function NotFoundPage() {
   return (
-    <div className="px-4 sm:px-6 md:px-8 w-full max-w-5xl mx-auto pb-5 flex flex-col justify-center items-center min-h-[80vh] md:min-h-[85vh]">
-      <div className="flex flex-col items-center justify-center w-full mt-6">
-        <div className="w-full relative overflow-hidden rounded-lg border border-stone-700 bg-stone-900 shadow-xl max-w-lg sm:max-w-2xl lg:max-w-3xl aspect-video">
+    <main className="portfolio page-frame">
+      <div className="grid-row flex items-center justify-between">
+        <span className="ms-10 text-lg font-bold tracking-tight min-[900px]:ms-0">Sravan Surya</span>
+        <ThemeToggle />
+      </div>
+      <div className="grid-row">
+        <div className="aspect-video overflow-hidden rounded-lg border border-(--edge) shadow-xl">
           <Image
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             src={imageUrl("/images/404.jpeg")}
             alt="404 Not Found"
             width={1920}
@@ -20,26 +30,23 @@ const NotFoundPage = () => {
             unoptimized
           />
         </div>
-
-        <div className="flex flex-col text-center justify-center items-center mt-6 sm:mt-8 md:mt-10 gap-2 sm:gap-3 px-2 w-full">
-          <h2 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white tracking-wider">
-            404
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-md sm:max-w-lg md:max-w-xl">
-            Oops! The page you are looking for does not exist or has been moved
-            to another universe.
-          </p>
-
-          <div
-            onClick={() => router.push("/")}
-            className="mt-6 sm:mt-8 w-fit flex items-center justify-center gap-2 border-2 px-5 py-2.5 sm:px-8 sm:py-3 text-sm sm:text-base md:text-lg font-semibold bg-[#d1ccc2]/90 text-[#1a1a1a] border-gray-500 rounded-xl cursor-pointer hover:bg-[#d1ccc2] hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg"
-          >
-            Return Home
-          </div>
-        </div>
       </div>
-    </div>
+      <section className="grid-row flex flex-col items-center text-center">
+        <h1 className="mt-3 text-4xl font-extrabold tracking-wider sm:text-5xl md:text-7xl">404</h1>
+        <p className="mt-2 max-w-md text-sm text-(--profile-muted) sm:text-base md:text-lg">
+          Oops! The page you are looking for does not exist or has been moved
+          to another universe.
+        </p>
+        <Link href="/" className={cn(navigationButton.frame,
+          "mt-6 mb-16 h-11 md:h-12 motion-safe:transition-transform motion-safe:duration-200 motion-safe:active:scale-[.94]")}>
+          <span className={cn(navigationButton.face, "group-active:bg-current")}>
+            <span className={cn(navigationButton.content,
+              "flex items-center gap-2 px-4 text-sm font-semibold group-active:text-black daylight:group-active:text-white")}>
+              <ArrowLeft size={18} aria-hidden /> Return Home
+            </span>
+          </span>
+        </Link>
+      </section>
+    </main>
   );
-};
-
-export default NotFoundPage;
+}
