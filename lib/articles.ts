@@ -44,6 +44,15 @@ export const articles = [
     description:
       "Follow a ₹500 transfer in MySQL to see how transactions work, what ACID protects and when to commit or roll back.",
   },
+  {
+    slug: "transactions-part-2",
+    title: "SQL Transactions Part 2 – Isolation Levels and Deadlocks",
+    publishedDate: "December 23, 2026",
+    arr: ["SQL", "Database"],
+    minutes: 7,
+    description:
+      "Try booking the same seat in two MySQL sessions. Compare all four isolation levels, spot dirty and phantom reads, and see how to recover from a deadlock.",
+  },
 ] as const;
 
 export const newestArticles = [...articles]

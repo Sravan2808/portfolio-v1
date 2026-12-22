@@ -1,4 +1,5 @@
 import BlogImage from "@/components/BlogImage";
+import Link from "next/link";
 import { blogImage } from "@/lib/media";
 
 function Diagram({ name, width, height, caption }: {
@@ -277,6 +278,11 @@ SET autocommit = 1;`}</code></pre>
           after each write. Would you be happy to leave the data that way
           forever? For our ₹500 debit, the answer is clear. It belongs in
           the same transaction as the credit.
+        </p>
+        <p>
+          What can someone else see while that transfer is in progress? In{" "}
+          <Link href="/blog/transactions-part-2">Part 2</Link>, we’ll use two
+          booking windows to explore isolation levels and deadlocks.
         </p>
       </>
     ),
