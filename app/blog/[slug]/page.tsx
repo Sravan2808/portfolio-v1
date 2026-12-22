@@ -11,6 +11,7 @@ import * as redis from "../jwt-logout-redis";
 import * as embeddings from "../embeddings-part-1";
 import * as embeddingsPart2 from "../embeddings-part-2";
 import * as transactionsPart1 from "../transactions-part-1";
+import * as transactionsPart2 from "../transactions-part-2";
 import Contents from "./Contents";
 import styles from "./article.module.css";
 
@@ -20,6 +21,7 @@ const posts = {
   "embeddings-part-1": embeddings,
   "embeddings-part-2": embeddingsPart2,
   "transactions-part-1": transactionsPart1,
+  "transactions-part-2": transactionsPart2,
 };
 type Props = { params: Promise<{ slug: string }> };
 
@@ -86,7 +88,7 @@ export default async function Article({ params }: Props) {
     inLanguage: "en",
   };
   const isEmbeddingCover = slug.startsWith("embeddings-part-");
-  const hasMobileCover = isEmbeddingCover || slug === "transactions-part-1";
+  const hasMobileCover = isEmbeddingCover || slug.startsWith("transactions-part-");
   const index = articles.indexOf(article);
   const previous = articles[index - 1],
     next = articles[index + 1];
