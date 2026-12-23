@@ -31,12 +31,8 @@ export function GitHubContributions({
 }) {
   const data = use(contributions)
 
-  if (data.length === 0) {
-    return (
-      <p className="flex min-h-40 items-center justify-center px-4 text-center text-sm text-muted-foreground">
-        GitHub contributions are temporarily unavailable.
-      </p>
-    )
+  if (!data.length) {
+    return <a href={githubProfileUrl} className="underline">View contributions on GitHub</a>
   }
 
   return (
@@ -69,7 +65,7 @@ export function GitHubContributions({
             </TooltipTrigger>
             <TooltipContent className="font-sans">
               <p>
-                {activity.count} contribution{activity.count === 1 ? "" : "s"}{" "}
+                {activity.count} contribution{activity.count !== 1 ? "s" : null}{" "}
                 on {format(parseISO(activity.date), "dd.MM.yyyy")}
               </p>
             </TooltipContent>

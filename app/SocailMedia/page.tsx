@@ -1,6 +1,8 @@
 import { LinkPreview } from "@/components/ui/link-preview";
 import { socialLinks } from "@/components/Data";
-import GitCalendar from "@/components/GitCalendar";
+import { Suspense } from "react";
+import { GitHubContributions, GitHubContributionsFallback } from "@/components/github-contributions";
+import { getCachedContributions } from "@/lib/get-cached-contributions";
 
 export const metadata = { title: "Social Media" };
 
@@ -19,7 +21,16 @@ export default function SocialMedia() {
           ))}
         </div>
       </section>
-      <GitCalendar />
+      <section>
+        <h2 className="section-label mb-[11px]">GitHub contributions</h2>
+        <Suspense fallback={<GitHubContributionsFallback />}>
+          <GitHubContributions
+            className="activity"
+            contributions={getCachedContributions("Sravan2808")}
+            githubProfileUrl="https://github.com/Sravan2808"
+          />
+        </Suspense>
+      </section>
     </>
   );
 }
