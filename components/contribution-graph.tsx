@@ -1,3 +1,5 @@
+// Credit: https://www.kibo-ui.com/components/contribution-graph
+
 "use client"
 
 import {
@@ -497,8 +499,7 @@ export const ContributionGraphLegend = ({
         children ? (
           <Fragment key={level}>{children({ level })}</Fragment>
         ) : (
-          <svg height={blockSize} key={level} width={blockSize}>
-            <title>{`${level} contributions`}</title>
+          <svg height={blockSize} key={level} width={blockSize} aria-hidden="true">
             <rect
               className={cn(THEME)}
               data-level={level}
