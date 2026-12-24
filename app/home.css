@@ -368,7 +368,7 @@ html[data-theme="dark"] body:has(.portfolio) {
 [data-theme="light"] [data-project="s2chat"] { --preview: #e6f1ee; }
 [data-theme="light"] [data-project="leetlab"] { --preview: #f4eee2; }
 [data-theme="light"] [data-project="devmatch"] { --preview: #e6edf9; }
-[data-theme="light"] .portfolio [data-type="blog"] h1 { color: var(--ink); }
+[data-theme="light"] .portfolio [data-type="blog"] :is(h2, h3, p) { color: var(--ink); }
 [data-theme="light"] .portfolio [data-type="blog"] span {
   background: var(--primary);
   color: var(--handle);

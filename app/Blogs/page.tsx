@@ -15,7 +15,7 @@ const Blogs = () => {
         <h2 className="mb-4 text-2xl font-bold">Blogs</h2>
         {latestArticles.map((article) => (
           <div key={article.slug} className="grid-row">
-            <Blog {...article} />
+            <Blog {...article} heading="h3" />
           </div>
         ))}
         <div className="grid-row view-all-row">
