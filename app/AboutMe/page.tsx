@@ -70,11 +70,7 @@ const AboutMe = () => {
             <Button
               className="cursor-pointer shrink-0"
               aria-label="Resume (CV)"
-              onClick={() =>
-                openLink(
-                  "https://drive.google.com/file/d/1EpjmctEGsMRFgkhXBBoklI1nd_GLMN07/view?usp=sharing",
-                )
-              }
+              onClick={() => openLink("/sravan-surya-resume.pdf")}
             >
               <FaRegFilePdf className="size-3.5" />
             </Button>
